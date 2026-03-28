@@ -3,36 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OUJI 王子美妝｜韓系美學選物</title>
+    <title>OUJI 王子美妝｜韓系質感磨砂美學官網</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #6da3b5;
-            --primary-deep: #4a8699;
-            --primary-soft: #a8cad5;
-            --primary-glow: rgba(109, 163, 181, 0.35);
-            --bg: #f4f8fa;
-            --bg-soft: #edf4f6;
-            --bg-card: rgba(255,255,255,0.72);
-            --text: #16303b;
-            --text-soft: #5d7480;
-            --text-muted: #8da0a9;
+            --primary-deep: #4d8698;
+            --primary-soft: #b8d6df;
+            --primary-mist: rgba(109, 163, 181, 0.16);
+            --primary-glow: rgba(109, 163, 181, 0.32);
             --white: #ffffff;
-            --border: rgba(109, 163, 181, 0.18);
-            --shadow-soft: 0 18px 50px rgba(12, 31, 40, 0.08);
-            --shadow-glow: 0 24px 80px rgba(109, 163, 181, 0.22);
-            --radius-lg: 32px;
+            --bg: #eff5f7;
+            --bg-soft: #f7fbfc;
+            --text: #132a34;
+            --text-soft: #617782;
+            --text-muted: #8ea0a8;
+            --border: rgba(255,255,255,0.34);
+            --frost-border: rgba(255,255,255,0.26);
+            --shadow-soft: 0 18px 52px rgba(12, 28, 36, 0.08);
+            --shadow-frost: 0 24px 70px rgba(17, 38, 46, 0.10), inset 0 1px 0 rgba(255,255,255,0.35);
+            --shadow-glow: 0 30px 90px rgba(109, 163, 181, 0.18);
+            --radius-xl: 38px;
+            --radius-lg: 30px;
             --radius-md: 22px;
-            --spacing-xs: 0.5rem;
-            --spacing-sm: 1rem;
-            --spacing-md: 1.5rem;
-            --spacing-lg: 2.5rem;
-            --spacing-xl: 4rem;
-            --spacing-2xl: 6rem;
-            --spacing-3xl: 8rem;
-            --transition: all 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2.5rem;
+            --space-xl: 4rem;
+            --space-2xl: 6rem;
+            --space-3xl: 8rem;
+            --transition: all 0.42s cubic-bezier(0.4,0,0.2,1);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -41,27 +44,82 @@
             font-family: 'Noto Sans TC', sans-serif;
             color: var(--text);
             background:
-                radial-gradient(circle at 15% 10%, rgba(109,163,181,0.18), transparent 24%),
-                radial-gradient(circle at 85% 12%, rgba(168,202,213,0.26), transparent 20%),
-                linear-gradient(180deg, #f9fcfd 0%, #f3f8fa 45%, #edf3f5 100%);
+                radial-gradient(circle at 12% 14%, rgba(109,163,181,0.16), transparent 20%),
+                radial-gradient(circle at 88% 16%, rgba(184,214,223,0.34), transparent 22%),
+                linear-gradient(180deg, #f9fcfd 0%, #f3f8fa 42%, #eef4f6 100%);
             overflow-x: hidden;
         }
-        img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        a { color: inherit; text-decoration: none; }
+        img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        a { text-decoration: none; color: inherit; }
+
+        .grain,
+        .aurora,
+        .light-streaks {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .grain {
+            opacity: 0.07;
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(0,0,0,0.20) 0.7px, transparent 0.8px),
+                radial-gradient(circle at 80% 40%, rgba(255,255,255,0.45) 0.7px, transparent 0.8px),
+                radial-gradient(circle at 30% 70%, rgba(0,0,0,0.12) 0.7px, transparent 0.8px);
+            background-size: 22px 22px, 26px 26px, 30px 30px;
+            mix-blend-mode: soft-light;
+        }
+        .aurora::before,
+        .aurora::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(50px);
+            animation: auroraMove 12s ease-in-out infinite;
+        }
+        .aurora::before {
+            width: 420px;
+            height: 420px;
+            background: rgba(109,163,181,0.22);
+            left: -60px;
+            top: 120px;
+        }
+        .aurora::after {
+            width: 460px;
+            height: 460px;
+            background: rgba(184,214,223,0.26);
+            right: -80px;
+            top: 50px;
+            animation-delay: -4s;
+        }
+        .light-streaks::before,
+        .light-streaks::after {
+            content: '';
+            position: absolute;
+            width: 55vw;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+            opacity: 0.22;
+            transform: rotate(-9deg);
+        }
+        .light-streaks::before { top: 20%; left: -12%; }
+        .light-streaks::after { top: 62%; right: -8%; transform: rotate(7deg); }
 
         .site-header {
             position: fixed;
             inset: 0 0 auto 0;
             z-index: 1000;
-            backdrop-filter: blur(24px) saturate(160%);
-            background: rgba(248,252,253,0.72);
-            border-bottom: 1px solid rgba(109,163,181,0.14);
+            background: rgba(247, 251, 252, 0.48);
+            border-bottom: 1px solid rgba(255,255,255,0.24);
+            backdrop-filter: blur(24px) saturate(150%);
+            -webkit-backdrop-filter: blur(24px) saturate(150%);
+            box-shadow: 0 10px 30px rgba(109,163,181,0.06);
         }
         .header-inner {
             max-width: 1400px;
             margin: 0 auto;
-            height: 74px;
-            padding: 0 var(--spacing-md);
+            padding: 0 var(--space-md);
+            height: 78px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -74,29 +132,29 @@
         }
         .main-nav { display: flex; gap: 2rem; }
         .main-nav a {
-            position: relative;
-            font-size: 0.85rem;
-            font-weight: 700;
+            font-size: 0.84rem;
+            font-weight: 800;
             color: var(--text-soft);
             letter-spacing: 0.08em;
             text-transform: uppercase;
+            position: relative;
             transition: var(--transition);
         }
         .main-nav a::after {
             content: '';
             position: absolute;
+            bottom: -7px;
             left: 0;
-            bottom: -6px;
             width: 0;
             height: 2px;
+            background: linear-gradient(90deg, var(--primary), rgba(255,255,255,0.92));
+            box-shadow: 0 0 20px rgba(109,163,181,0.6);
             border-radius: 999px;
-            background: linear-gradient(90deg, var(--primary), var(--primary-soft));
-            box-shadow: 0 0 16px rgba(109,163,181,0.6);
             transition: var(--transition);
         }
         .main-nav a:hover { color: var(--text); }
         .main-nav a:hover::after { width: 100%; }
-        .header-actions { display: flex; gap: 1rem; align-items: center; }
+        .header-actions { display: flex; gap: 1rem; }
         .header-actions a {
             font-size: 0.78rem;
             color: var(--text-soft);
@@ -109,96 +167,76 @@
             min-height: 100vh;
             display: flex;
             align-items: center;
+            padding-top: 78px;
             overflow: hidden;
-            padding-top: 74px;
-        }
-        .hero::before,
-        .hero::after {
-            content: '';
-            position: absolute;
-            border-radius: 999px;
-            pointer-events: none;
-            filter: blur(10px);
-        }
-        .hero::before {
-            width: 440px;
-            height: 440px;
-            right: -120px;
-            top: 40px;
-            background: radial-gradient(circle, rgba(109,163,181,0.28) 0%, transparent 70%);
-            animation: floatBlob 9s ease-in-out infinite;
-        }
-        .hero::after {
-            width: 380px;
-            height: 380px;
-            left: -80px;
-            bottom: 30px;
-            background: radial-gradient(circle, rgba(168,202,213,0.28) 0%, transparent 72%);
-            animation: floatBlob 11s ease-in-out infinite reverse;
+            z-index: 1;
         }
         .hero-grid {
             position: absolute;
             inset: 0;
             background-image:
-                linear-gradient(rgba(109,163,181,0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(109,163,181,0.05) 1px, transparent 1px);
-            background-size: 48px 48px;
-            mask-image: linear-gradient(to bottom, rgba(0,0,0,0.35), transparent 78%);
+                linear-gradient(rgba(255,255,255,0.22) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.18) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,0.32), transparent 75%);
+            opacity: 0.48;
         }
         .hero-inner {
             position: relative;
             z-index: 2;
             max-width: 1400px;
             margin: 0 auto;
-            padding: var(--spacing-3xl) var(--spacing-md);
+            padding: var(--space-3xl) var(--space-md);
             display: grid;
             grid-template-columns: 0.95fr 1.05fr;
-            gap: var(--spacing-2xl);
+            gap: var(--space-2xl);
             align-items: center;
         }
-        .eyebrow {
+        .frost-chip {
             display: inline-flex;
             align-items: center;
-            gap: 0.6rem;
-            padding: 0.6rem 1rem;
+            gap: 0.65rem;
+            padding: 0.62rem 1rem;
             border-radius: 999px;
-            background: rgba(255,255,255,0.62);
-            border: 1px solid var(--border);
-            backdrop-filter: blur(18px);
-            box-shadow: 0 12px 32px rgba(109,163,181,0.12);
+            background: rgba(255,255,255,0.34);
+            border: 1px solid rgba(255,255,255,0.34);
+            box-shadow: var(--shadow-frost);
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            color: var(--primary-deep);
             font-size: 0.75rem;
+            font-weight: 800;
             letter-spacing: 0.18em;
             text-transform: uppercase;
-            font-weight: 700;
-            color: var(--primary-deep);
             margin-bottom: 1.25rem;
+            animation: chipGlow 4.2s ease-in-out infinite;
         }
-        .eyebrow::before {
+        .frost-chip::before {
             content: '';
-            width: 8px;
-            height: 8px;
+            width: 9px;
+            height: 9px;
             border-radius: 50%;
             background: var(--primary);
-            box-shadow: 0 0 12px rgba(109,163,181,0.75);
+            box-shadow: 0 0 14px rgba(109,163,181,0.85);
         }
         .hero-title {
-            font-size: clamp(3rem, 5.6vw, 5.6rem);
+            font-size: clamp(3.2rem, 5.8vw, 5.8rem);
+            font-weight: 900;
             line-height: 1.02;
             letter-spacing: -0.03em;
-            font-weight: 900;
             margin-bottom: 1rem;
         }
-        .hero-title .gradient {
-            background: linear-gradient(135deg, var(--primary-deep), var(--primary), #9ac2cf);
+        .hero-title .glass-gradient {
+            background: linear-gradient(130deg, #4c8394 0%, #6da3b5 42%, #d9f3fa 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 22px rgba(109,163,181,0.18);
+            filter: drop-shadow(0 0 18px rgba(109,163,181,0.14));
         }
         .hero-subtitle {
-            font-size: 1.06rem;
-            line-height: 1.9;
-            color: var(--text-soft);
             max-width: 560px;
+            color: var(--text-soft);
+            font-size: 1.06rem;
+            line-height: 1.95;
             margin-bottom: 2rem;
         }
         .hero-actions {
@@ -208,207 +246,241 @@
             margin-bottom: 2rem;
         }
         .btn-primary,
-        .btn-secondary {
-            padding: 1rem 1.6rem;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 800;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            transition: var(--transition);
+        .btn-frost {
+            position: relative;
+            overflow: hidden;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.5rem;
+            gap: 0.55rem;
+            padding: 1rem 1.7rem;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: var(--transition);
         }
         .btn-primary {
             color: white;
-            background: linear-gradient(135deg, var(--primary-deep), var(--primary));
-            box-shadow: var(--shadow-glow);
+            background: linear-gradient(135deg, rgba(77,134,152,0.98), rgba(109,163,181,0.95));
+            box-shadow: 0 22px 70px rgba(109,163,181,0.28);
         }
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 28px 90px rgba(109,163,181,0.28);
+        .btn-primary::after,
+        .btn-frost::after {
+            content: '';
+            position: absolute;
+            inset: -180% auto auto -30%;
+            width: 34%;
+            height: 380%;
+            transform: rotate(22deg);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
         }
-        .btn-secondary {
-            background: rgba(255,255,255,0.56);
-            border: 1px solid var(--border);
-            backdrop-filter: blur(14px);
-        }
-        .btn-secondary:hover {
-            color: var(--primary-deep);
-            border-color: rgba(109,163,181,0.32);
+        .btn-primary:hover,
+        .btn-frost:hover { transform: translateY(-3px); }
+        .btn-primary:hover::after,
+        .btn-frost:hover::after { opacity: 1; animation: btnSweep 1.1s ease; }
+        .btn-frost {
+            color: var(--text);
+            border: 1px solid rgba(255,255,255,0.34);
+            background: rgba(255,255,255,0.30);
+            box-shadow: var(--shadow-frost);
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
         }
         .hero-stats {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 1rem;
-            max-width: 640px;
+            max-width: 660px;
+        }
+        .frost-card {
+            position: relative;
+            overflow: hidden;
+            background: rgba(255,255,255,0.32);
+            border: 1px solid rgba(255,255,255,0.28);
+            border-radius: 26px;
+            box-shadow: var(--shadow-frost);
+            backdrop-filter: blur(22px) saturate(160%);
+            -webkit-backdrop-filter: blur(22px) saturate(160%);
+        }
+        .frost-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.02));
+            pointer-events: none;
         }
         .stat-card {
             padding: 1rem 1.1rem;
-            border-radius: 22px;
-            background: rgba(255,255,255,0.6);
-            border: 1px solid var(--border);
-            box-shadow: 0 16px 44px rgba(12,31,40,0.07);
-            backdrop-filter: blur(18px);
-            transform: translateY(24px);
+            transform: translateY(22px);
             opacity: 0;
             animation: riseIn 1s ease forwards;
         }
         .stat-card:nth-child(2) { animation-delay: 0.12s; }
         .stat-card:nth-child(3) { animation-delay: 0.24s; }
         .stat-value {
-            color: var(--primary-deep);
-            font-size: 1.25rem;
+            font-size: 1.28rem;
             font-weight: 900;
-            margin-bottom: 0.25rem;
+            color: var(--primary-deep);
+            margin-bottom: 0.2rem;
         }
         .stat-label {
-            color: var(--text-soft);
             font-size: 0.74rem;
-            font-weight: 700;
+            color: var(--text-soft);
             text-transform: uppercase;
             letter-spacing: 0.12em;
+            font-weight: 800;
         }
         .hero-visual {
             position: relative;
-            min-height: 720px;
+            min-height: 740px;
             display: flex;
             align-items: center;
             justify-content: center;
+            perspective: 1000px;
         }
-        .hero-ring {
+        .hero-halo {
             position: absolute;
-            width: 540px;
-            height: 540px;
+            width: 560px;
+            height: 560px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(109,163,181,0.22) 0%, rgba(109,163,181,0.06) 50%, transparent 72%);
-            animation: pulseRing 7s ease-in-out infinite;
+            background: radial-gradient(circle, rgba(109,163,181,0.22) 0%, rgba(109,163,181,0.08) 45%, transparent 72%);
+            filter: blur(4px);
+            animation: haloPulse 7s ease-in-out infinite;
         }
-        .hero-main-card {
+        .hero-panel {
+            position: relative;
             width: min(100%, 650px);
             aspect-ratio: 4 / 4.85;
-            border-radius: 34px;
+            border-radius: 38px;
             overflow: hidden;
-            position: relative;
-            box-shadow: 0 32px 110px rgba(12,31,40,0.18);
-            transform: translateY(0px);
-            animation: floatCard 7s ease-in-out infinite;
+            transform-style: preserve-3d;
+            animation: floatPanel 8s ease-in-out infinite;
+            box-shadow: 0 32px 110px rgba(12,28,36,0.18);
         }
-        .hero-main-card::before {
+        .hero-panel img { transform: scale(1.04); }
+        .hero-panel::before {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(22,48,59,0.38));
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.06), rgba(19,42,52,0.34)),
+                linear-gradient(140deg, rgba(255,255,255,0.20), transparent 26%, transparent 58%, rgba(255,255,255,0.10));
             z-index: 1;
         }
-        .hero-main-card::after {
+        .hero-panel::after {
             content: '';
             position: absolute;
             inset: 18px;
-            border: 1px solid rgba(255,255,255,0.35);
-            border-radius: 24px;
+            border-radius: 28px;
+            border: 1px solid rgba(255,255,255,0.28);
             z-index: 2;
         }
-        .floating-card {
+        .panel-reflection {
             position: absolute;
-            border-radius: 24px;
+            inset: -20% auto auto -20%;
+            width: 40%;
+            height: 180%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+            transform: rotate(24deg);
+            z-index: 2;
+            animation: reflectionSweep 6.8s linear infinite;
+        }
+        .floating-frost {
+            position: absolute;
             overflow: hidden;
-            box-shadow: 0 18px 60px rgba(12,31,40,0.14);
-            border: 1px solid rgba(255,255,255,0.48);
+            border-radius: 26px;
+            border: 1px solid rgba(255,255,255,0.34);
+            box-shadow: var(--shadow-frost);
+            backdrop-filter: blur(18px) saturate(150%);
+            -webkit-backdrop-filter: blur(18px) saturate(150%);
             z-index: 4;
         }
-        .floating-card.left {
-            width: 190px;
-            height: 230px;
-            left: -10px;
-            bottom: 65px;
+        .floating-frost.left {
+            width: 200px;
+            height: 235px;
+            left: -14px;
+            bottom: 60px;
             transform: rotate(-8deg);
-            animation: swingLeft 8s ease-in-out infinite;
+            animation: floatLeft 8.5s ease-in-out infinite;
         }
-        .floating-card.right {
+        .floating-frost.right {
             width: 180px;
             height: 180px;
             top: 90px;
-            right: -12px;
+            right: -14px;
             transform: rotate(10deg);
-            animation: swingRight 7s ease-in-out infinite;
+            animation: floatRight 7s ease-in-out infinite;
         }
-        .hero-info-badge {
+        .hero-badge {
             position: absolute;
             right: 24px;
             bottom: 24px;
-            z-index: 5;
-            min-width: 240px;
+            min-width: 250px;
             padding: 1rem 1.15rem;
             border-radius: 24px;
-            background: rgba(255,255,255,0.72);
-            backdrop-filter: blur(18px);
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow-soft);
+            z-index: 5;
         }
-        .hero-info-badge .tag {
+        .hero-badge .kicker {
+            color: var(--primary-deep);
             font-size: 0.72rem;
-            font-weight: 800;
             letter-spacing: 0.14em;
             text-transform: uppercase;
-            color: var(--primary-deep);
+            font-weight: 900;
             margin-bottom: 0.35rem;
         }
-        .hero-info-badge p {
-            font-size: 0.9rem;
+        .hero-badge p {
             color: var(--text-soft);
+            font-size: 0.92rem;
             line-height: 1.7;
         }
 
         section {
             position: relative;
-            padding: var(--spacing-3xl) var(--spacing-md);
+            z-index: 1;
+            padding: var(--space-3xl) var(--space-md);
         }
         .section-header {
             max-width: 1400px;
-            margin: 0 auto var(--spacing-xl);
+            margin: 0 auto var(--space-xl);
             display: flex;
             justify-content: space-between;
-            align-items: flex-end;
+            align-items: end;
             gap: 1rem;
         }
         .section-label {
-            font-size: 0.75rem;
+            color: var(--primary-deep);
+            font-size: 0.76rem;
             letter-spacing: 0.22em;
             text-transform: uppercase;
-            font-weight: 800;
-            color: var(--primary-deep);
-            margin-bottom: 0.9rem;
+            font-weight: 900;
+            margin-bottom: 0.85rem;
         }
         .section-title {
-            font-size: clamp(2.1rem, 4vw, 3.2rem);
-            line-height: 1.08;
+            font-size: clamp(2.2rem, 4vw, 3.3rem);
+            line-height: 1.06;
             font-weight: 900;
         }
         .section-desc {
-            max-width: 540px;
+            max-width: 560px;
             color: var(--text-soft);
-            line-height: 1.85;
-            font-size: 0.95rem;
+            line-height: 1.9;
+            font-size: 0.96rem;
         }
-
-        .glass-panel {
-            max-width: 980px;
+        .intro-panel {
+            max-width: 1020px;
             margin: 0 auto;
-            border-radius: var(--radius-lg);
-            background: rgba(255,255,255,0.56);
-            border: 1px solid var(--border);
-            box-shadow: 0 24px 70px rgba(12,31,40,0.07);
-            backdrop-filter: blur(16px);
             padding: 3rem;
-            text-align: center;
+            border-radius: 38px;
         }
-        .glass-panel p {
-            font-size: 1.12rem;
-            line-height: 2;
+        .intro-panel p {
+            font-size: 1.13rem;
             color: var(--text-soft);
+            line-height: 2;
+            text-align: center;
         }
 
         .products-grid,
@@ -420,43 +492,40 @@
         .products-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 1.4rem;
+            gap: 1.35rem;
         }
         .product-card {
-            position: relative;
-            border-radius: 30px;
+            border-radius: 32px;
             overflow: hidden;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            backdrop-filter: blur(16px);
-            box-shadow: 0 20px 45px rgba(12,31,40,0.06);
             transition: var(--transition);
         }
         .product-card:hover {
-            transform: translateY(-10px) scale(1.01);
-            box-shadow: 0 28px 64px rgba(109,163,181,0.18);
-            border-color: rgba(109,163,181,0.32);
+            transform: translateY(-10px) scale(1.012);
+            box-shadow: 0 32px 70px rgba(109,163,181,0.16), inset 0 1px 0 rgba(255,255,255,0.28);
         }
         .product-media {
             position: relative;
             aspect-ratio: 3/4;
             overflow: hidden;
         }
+        .product-media img { transition: transform 0.9s ease; }
+        .product-card:hover .product-media img { transform: scale(1.06); }
         .product-media::after {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(22,48,59,0.32));
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.06), rgba(19,42,52,0.28)),
+                linear-gradient(140deg, rgba(255,255,255,0.18), transparent 32%, transparent 58%, rgba(255,255,255,0.10));
         }
-        .shine {
+        .shimmer {
             position: absolute;
-            inset: -120% 40% auto auto;
-            width: 50%;
-            height: 260%;
+            inset: -160% auto auto -30%;
+            width: 36%;
+            height: 380%;
             transform: rotate(22deg);
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent);
-            animation: shine 6s linear infinite;
-            pointer-events: none;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent);
+            animation: reflectionSweep 6.5s linear infinite;
             z-index: 2;
         }
         .product-badge {
@@ -464,30 +533,33 @@
             left: 16px;
             top: 16px;
             z-index: 3;
-            border-radius: 999px;
             padding: 0.48rem 0.8rem;
-            background: rgba(255,255,255,0.72);
+            border-radius: 999px;
+            background: rgba(255,255,255,0.34);
+            border: 1px solid rgba(255,255,255,0.36);
+            box-shadow: var(--shadow-frost);
+            backdrop-filter: blur(18px) saturate(150%);
             color: var(--primary-deep);
             font-size: 0.68rem;
             font-weight: 900;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            backdrop-filter: blur(10px);
         }
         .product-info {
-            padding: 1.2rem 1.2rem 1.4rem;
+            padding: 1.2rem 1.2rem 1.35rem;
+            position: relative;
         }
         .product-brand {
             color: var(--text-muted);
             font-size: 0.72rem;
+            font-weight: 900;
             letter-spacing: 0.12em;
             text-transform: uppercase;
-            font-weight: 800;
             margin-bottom: 0.5rem;
         }
         .product-name {
             font-size: 1rem;
-            font-weight: 800;
+            font-weight: 900;
             line-height: 1.55;
             margin-bottom: 0.55rem;
         }
@@ -498,9 +570,9 @@
             gap: 1rem;
         }
         .product-price {
+            font-size: 1rem;
             font-weight: 900;
             color: var(--primary-deep);
-            font-size: 1rem;
         }
         .mini-link {
             font-size: 0.78rem;
@@ -519,28 +591,30 @@
         .category-card {
             position: relative;
             aspect-ratio: 0.84;
-            border-radius: 28px;
             overflow: hidden;
-            box-shadow: 0 18px 48px rgba(12,31,40,0.10);
+            border-radius: 30px;
             transition: var(--transition);
+            box-shadow: 0 18px 50px rgba(12,28,36,0.10);
             isolation: isolate;
         }
         .category-card::before {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(15,31,38,0.72));
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.02), rgba(15,30,36,0.74)),
+                linear-gradient(135deg, rgba(255,255,255,0.14), transparent 30%);
             z-index: 1;
         }
         .category-card::after {
             content: '';
             position: absolute;
-            width: 170px;
-            height: 170px;
+            width: 180px;
+            height: 180px;
             right: -20px;
             bottom: -34px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(109,163,181,0.45), transparent 68%);
+            background: radial-gradient(circle, rgba(109,163,181,0.46), transparent 68%);
             z-index: 1;
             opacity: 0;
             transition: var(--transition);
@@ -549,6 +623,8 @@
             transform: translateY(-8px) scale(1.02);
         }
         .category-card:hover::after { opacity: 1; }
+        .category-card img { transition: transform 1s ease; }
+        .category-card:hover img { transform: scale(1.05); }
         .category-content {
             position: absolute;
             left: 20px;
@@ -559,10 +635,10 @@
         }
         .category-kicker {
             font-size: 0.68rem;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: 0.14em;
             text-transform: uppercase;
-            opacity: 0.86;
+            opacity: 0.84;
             margin-bottom: 0.35rem;
         }
         .category-title {
@@ -577,30 +653,28 @@
             gap: 1.4rem;
         }
         .journal-card {
-            border-radius: 32px;
             overflow: hidden;
-            background: rgba(255,255,255,0.68);
-            border: 1px solid var(--border);
-            box-shadow: 0 18px 48px rgba(12,31,40,0.07);
-            backdrop-filter: blur(14px);
+            border-radius: 34px;
             transition: var(--transition);
         }
         .journal-card:hover {
             transform: translateY(-8px);
-            box-shadow: 0 28px 68px rgba(109,163,181,0.16);
+            box-shadow: 0 30px 70px rgba(109,163,181,0.14), inset 0 1px 0 rgba(255,255,255,0.24);
         }
         .journal-image {
             aspect-ratio: 16/10;
             position: relative;
             overflow: hidden;
         }
+        .journal-image img { transition: transform 1.2s ease; }
+        .journal-card:hover .journal-image img { transform: scale(1.05); }
         .journal-image::after {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(15,31,38,0.32));
+            background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(15,30,36,0.32));
         }
-        .journal-body { padding: 1.5rem; }
+        .journal-body { padding: 1.55rem; }
         .journal-tag {
             color: var(--primary-deep);
             font-size: 0.72rem;
@@ -610,31 +684,33 @@
             margin-bottom: 0.8rem;
         }
         .journal-title {
-            font-size: 1.55rem;
+            font-size: 1.6rem;
+            line-height: 1.26;
             font-weight: 900;
-            line-height: 1.25;
             margin-bottom: 0.8rem;
         }
         .journal-excerpt {
             color: var(--text-soft);
-            line-height: 1.85;
-            font-size: 0.94rem;
+            line-height: 1.9;
+            font-size: 0.95rem;
         }
 
         .footer {
             position: relative;
-            padding: var(--spacing-2xl) var(--spacing-md);
-            background: linear-gradient(180deg, #13252e 0%, #0d1a21 100%);
+            padding: var(--space-2xl) var(--space-md);
+            background:
+                linear-gradient(180deg, rgba(16,29,36,0.98) 0%, rgba(9,18,24,1) 100%),
+                radial-gradient(circle at 10% 100%, rgba(109,163,181,0.18), transparent 28%);
             color: white;
             overflow: hidden;
         }
         .footer::before {
             content: '';
             position: absolute;
-            width: 320px;
-            height: 320px;
+            width: 360px;
+            height: 360px;
             left: -50px;
-            bottom: -130px;
+            bottom: -150px;
             border-radius: 50%;
             background: radial-gradient(circle, rgba(109,163,181,0.28), transparent 72%);
         }
@@ -648,11 +724,11 @@
             gap: 2rem;
         }
         .footer-title {
+            color: #b8d5dd;
             font-size: 0.72rem;
+            font-weight: 900;
             letter-spacing: 0.12em;
             text-transform: uppercase;
-            font-weight: 900;
-            color: #b7d0d9;
             margin-bottom: 1rem;
         }
         .footer-links { list-style: none; }
@@ -662,65 +738,71 @@
         .footer p { color: #c6d9df; line-height: 1.9; }
         .newsletter-input {
             width: 100%;
-            border-radius: 14px;
-            border: 1px solid rgba(255,255,255,0.16);
-            background: rgba(255,255,255,0.08);
             padding: 0.95rem 1rem;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.14);
+            background: rgba(255,255,255,0.08);
             color: white;
             margin-bottom: 0.8rem;
         }
         .newsletter-btn {
             width: 100%;
+            padding: 0.95rem 1rem;
             border: none;
             border-radius: 999px;
             background: linear-gradient(135deg, var(--primary-deep), var(--primary));
             color: white;
+            font-size: 0.82rem;
             font-weight: 900;
             letter-spacing: 0.1em;
             text-transform: uppercase;
-            padding: 0.95rem 1rem;
             cursor: pointer;
         }
 
         .reveal {
             opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 0.9s ease, transform 0.9s ease;
+            transform: translateY(48px) scale(0.985);
+            transition: opacity 0.95s ease, transform 0.95s ease;
         }
         .reveal.visible {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateY(0) scale(1);
         }
-        [data-parallax] {
-            will-change: transform;
-            transition: transform 0.1s linear;
-        }
+        [data-parallax] { will-change: transform; }
 
-        @keyframes floatBlob {
+        @keyframes auroraMove {
             0%, 100% { transform: translateY(0) scale(1); }
-            50% { transform: translateY(-16px) scale(1.06); }
+            50% { transform: translateY(-18px) scale(1.08); }
         }
-        @keyframes pulseRing {
+        @keyframes chipGlow {
+            0%,100% { box-shadow: var(--shadow-frost); }
+            50% { box-shadow: 0 16px 46px rgba(109,163,181,0.18), inset 0 1px 0 rgba(255,255,255,0.35); }
+        }
+        @keyframes haloPulse {
             0%,100% { transform: scale(1); opacity: 0.88; }
             50% { transform: scale(1.06); opacity: 1; }
         }
-        @keyframes floatCard {
-            0%,100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+        @keyframes floatPanel {
+            0%,100% { transform: translateY(0) rotateX(0deg) rotateY(0deg); }
+            50% { transform: translateY(-10px) rotateX(1.2deg) rotateY(-1.2deg); }
         }
-        @keyframes swingLeft {
+        @keyframes floatLeft {
             0%,100% { transform: rotate(-8deg) translateY(0); }
-            50% { transform: rotate(-4deg) translateY(-10px); }
+            50% { transform: rotate(-4deg) translateY(-11px); }
         }
-        @keyframes swingRight {
+        @keyframes floatRight {
             0%,100% { transform: rotate(10deg) translateY(0); }
-            50% { transform: rotate(6deg) translateY(-8px); }
+            50% { transform: rotate(6deg) translateY(-9px); }
         }
-        @keyframes shine {
+        @keyframes reflectionSweep {
             0% { transform: translateX(0) rotate(22deg); opacity: 0; }
-            15% { opacity: 0.85; }
-            35% { opacity: 0.2; }
-            100% { transform: translateX(-720px) rotate(22deg); opacity: 0; }
+            10% { opacity: 0.9; }
+            35% { opacity: 0.18; }
+            100% { transform: translateX(-760px) rotate(22deg); opacity: 0; }
+        }
+        @keyframes btnSweep {
+            from { transform: translateX(0) rotate(22deg); }
+            to { transform: translateX(-240px) rotate(22deg); }
         }
         @keyframes riseIn {
             to { transform: translateY(0); opacity: 1; }
@@ -735,7 +817,7 @@
         }
         @media (max-width: 760px) {
             .main-nav { display: none; }
-            .hero-title { font-size: clamp(2.6rem, 12vw, 4.2rem); }
+            .hero-title { font-size: clamp(2.7rem, 12vw, 4.2rem); }
             .hero-stats,
             .products-grid,
             .category-grid,
@@ -743,12 +825,16 @@
             .footer-inner { grid-template-columns: 1fr; }
             .section-header { flex-direction: column; align-items: flex-start; }
             .hero-visual { min-height: 430px; }
-            .floating-card { display: none; }
-            .glass-panel { padding: 2rem 1.3rem; }
+            .floating-frost { display: none; }
+            .intro-panel { padding: 2rem 1.3rem; }
         }
     </style>
 </head>
 <body>
+    <div class="aurora"></div>
+    <div class="light-streaks"></div>
+    <div class="grain"></div>
+
     <header class="site-header">
         <div class="header-inner">
             <a href="index.html" class="logo">OUJI</a>
@@ -772,69 +858,70 @@
         <div class="hero-grid"></div>
         <div class="hero-inner">
             <div>
-                <div class="eyebrow reveal visible">Seoul Beauty / OUJI Select</div>
-                <h1 class="hero-title reveal visible">韓系質感美妝，<span class="gradient">一眼就想收藏</span></h1>
-                <p class="hero-subtitle reveal visible">OUJI 重新整理韓國美妝網站應有嘅質感：中文介面、更強主色 #6da3b5、層次光效、玻璃卡感、柔光動畫，同時保留高級、乾淨、似品牌官網嘅視覺氛圍。</p>
+                <div class="frost-chip reveal visible">Frosted Luxury / OUJI Select</div>
+                <h1 class="hero-title reveal visible">更高級嘅韓系美妝官網，<span class="glass-gradient">要有磨砂質感先夠靚</span></h1>
+                <p class="hero-subtitle reveal visible">呢版唔再只係「靚啲」咁簡單，而係直接升級成磨砂玻璃感官網：背景有空氣光感、按鈕有流光掠過、卡片有 frosted blur、圖片有鏡面反光、整體有真正品牌級動畫氣氛。</p>
                 <div class="hero-actions reveal visible">
-                    <a href="category.html" class="btn-primary">立即選購</a>
-                    <a href="product.html" class="btn-secondary">查看人氣單品</a>
+                    <a href="category.html" class="btn-primary">即刻選購</a>
+                    <a href="product.html" class="btn-frost">查看明星商品</a>
                 </div>
                 <div class="hero-stats">
-                    <div class="stat-card">
+                    <div class="frost-card stat-card">
                         <div class="stat-value">40+</div>
-                        <div class="stat-label">韓系品牌選物</div>
+                        <div class="stat-label">韓系選物品牌</div>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-value">48H</div>
-                        <div class="stat-label">香港快速送達</div>
+                    <div class="frost-card stat-card">
+                        <div class="stat-value">磨砂 Glass</div>
+                        <div class="stat-label">主視覺質感</div>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-value">#6da3b5</div>
-                        <div class="stat-label">品牌主視覺色</div>
+                    <div class="frost-card stat-card">
+                        <div class="stat-value">動態光感</div>
+                        <div class="stat-label">頁面特效動畫</div>
                     </div>
                 </div>
             </div>
 
             <div class="hero-visual" data-parallax data-speed="0.06">
-                <div class="hero-ring"></div>
-                <div class="hero-main-card">
-                    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=80" alt="OUJI 韓系美妝主視覺">
+                <div class="hero-halo"></div>
+                <div class="hero-panel">
+                    <span class="panel-reflection"></span>
+                    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=80" alt="OUJI 韓系美妝磨砂主視覺">
                 </div>
-                <div class="floating-card left">
-                    <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80" alt="美容風格照片">
+                <div class="floating-frost left">
+                    <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80" alt="美容感風格圖">
                 </div>
-                <div class="floating-card right">
-                    <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80" alt="護膚產品排版">
+                <div class="floating-frost right">
+                    <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80" alt="護膚產品排版圖">
                 </div>
-                <div class="hero-info-badge reveal visible">
-                    <div class="tag">OUJI 精選</div>
-                    <p>由韓系護膚、人氣底妝到香氛身體，全部以柔和、高級、有空氣感嘅品牌視覺重新呈現。</p>
+                <div class="frost-card hero-badge reveal visible">
+                    <div class="kicker">OUJI Visual Upgrade</div>
+                    <p>更重視磨砂層次、玻璃卡光感、柔和動態同品牌級質感，唔再似普通商品頁，而係似真正精品美妝官網。</p>
                 </div>
             </div>
         </div>
     </section>
 
     <section>
-        <div class="glass-panel reveal">
-            <div class="section-label">品牌理念</div>
-            <h2 class="section-title" style="margin-bottom:1.2rem;">唔止係買產品，而係買一種更精緻嘅日常狀態。</h2>
-            <p>OUJI 將韓系美妝由傳統電商頁面，升級成更有品牌感嘅中文官網體驗。柔和藍綠主調、透明玻璃感、光澤流動動畫，同埋更細緻嘅內容呈現，令整體唔再似普通商品列表，而係似真正有審美嘅選物平台。</p>
+        <div class="frost-card intro-panel reveal">
+            <div class="section-label">品牌美學</div>
+            <h2 class="section-title" style="text-align:center; margin-bottom:1.2rem;">你要嘅唔係「簡單靚」，而係有材質感、有光感、有空氣感。</h2>
+            <p>所以呢版首頁我刻意加重咗磨砂玻璃、透明層、柔霧光暈、細緻 grain、反光 sweep 同動態 reveal。目標唔係堆好多效果，而係令網站一打開就有「高級、柔和、似真品牌」嘅視覺第一印象。</p>
         </div>
     </section>
 
     <section>
         <div class="section-header reveal">
             <div>
-                <div class="section-label">人氣推薦</div>
-                <h2 class="section-title">今期必收韓系人氣單品</h2>
+                <div class="section-label">精選推薦</div>
+                <h2 class="section-title">商品卡都要有磨砂層次同動感光澤</h2>
             </div>
-            <div class="section-desc">產品卡全面升級：加入真實圖片、流光 shimmer、hover 提升、品牌標籤同更清晰購買動線，整體質感會明顯高一級。</div>
+            <div class="section-desc">產品區全面加強：磨砂卡底、圖片放大微動、流光 shimmer、柔光 glow、hover 浮起感，令每一格都唔再死板。</div>
         </div>
         <div class="products-grid">
-            <article class="product-card reveal">
+            <article class="frost-card product-card reveal">
                 <div class="product-media">
                     <span class="product-badge">人氣熱賣</span>
-                    <span class="shine"></span>
+                    <span class="shimmer"></span>
                     <img src="https://images.unsplash.com/photo-1626784215021-2e39ccf971cd?auto=format&fit=crop&w=900&q=80" alt="防曬產品">
                 </div>
                 <div class="product-info">
@@ -842,14 +929,14 @@
                     <h3 class="product-name">米乳益生菌舒緩防曬 SPF50+</h3>
                     <div class="product-bottom">
                         <div class="product-price">HK$168</div>
-                        <a class="mini-link" href="product.html">立即查看</a>
+                        <a href="product.html" class="mini-link">立即查看</a>
                     </div>
                 </div>
             </article>
-            <article class="product-card reveal">
+            <article class="frost-card product-card reveal">
                 <div class="product-media">
                     <span class="product-badge">新上架</span>
-                    <span class="shine"></span>
+                    <span class="shimmer"></span>
                     <img src="https://images.unsplash.com/photo-1585652757173-57de5e9fab42?auto=format&fit=crop&w=900&q=80" alt="唇彩產品">
                 </div>
                 <div class="product-info">
@@ -857,14 +944,14 @@
                     <h3 class="product-name">Juicy Lasting Tint 果汁感光澤唇釉</h3>
                     <div class="product-bottom">
                         <div class="product-price">HK$128</div>
-                        <a class="mini-link" href="product.html">立即查看</a>
+                        <a href="product.html" class="mini-link">立即查看</a>
                     </div>
                 </div>
             </article>
-            <article class="product-card reveal">
+            <article class="frost-card product-card reveal">
                 <div class="product-media">
-                    <span class="product-badge">補水保養</span>
-                    <span class="shine"></span>
+                    <span class="product-badge">補水修護</span>
+                    <span class="shimmer"></span>
                     <img src="https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=900&q=80" alt="保濕面霜">
                 </div>
                 <div class="product-info">
@@ -872,14 +959,14 @@
                     <h3 class="product-name">Birch Juice 樺樹保濕修護面霜</h3>
                     <div class="product-bottom">
                         <div class="product-price">HK$225</div>
-                        <a class="mini-link" href="product.html">立即查看</a>
+                        <a href="product.html" class="mini-link">立即查看</a>
                     </div>
                 </div>
             </article>
-            <article class="product-card reveal">
+            <article class="frost-card product-card reveal">
                 <div class="product-media">
-                    <span class="product-badge">奶油底妝</span>
-                    <span class="shine"></span>
+                    <span class="product-badge">柔霧奶油</span>
+                    <span class="shimmer"></span>
                     <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80" alt="氣墊粉底">
                 </div>
                 <div class="product-info">
@@ -887,7 +974,7 @@
                     <h3 class="product-name">Mask Fit Red Cushion 光澤氣墊</h3>
                     <div class="product-bottom">
                         <div class="product-price">HK$248</div>
-                        <a class="mini-link" href="product.html">立即查看</a>
+                        <a href="product.html" class="mini-link">立即查看</a>
                     </div>
                 </div>
             </article>
@@ -897,10 +984,10 @@
     <section>
         <div class="section-header reveal">
             <div>
-                <div class="section-label">分類選購</div>
-                <h2 class="section-title">以氛圍揀你今日想要嘅狀態</h2>
+                <div class="section-label">分類導購</div>
+                <h2 class="section-title">分類都要似 campaign，不可以太平面</h2>
             </div>
-            <div class="section-desc">唔再只係「護膚 / 彩妝 / 身體」咁平鋪直敘，而係將分類頁做得似真正品牌 campaign，帶出 mood、情緒同生活感。</div>
+            <div class="section-desc">每個分類都加入暗角、光感 halo、hover 放大同更有故事性嘅文字，讓網站更似品牌視覺頁面，而唔係簡單分類入口。</div>
         </div>
         <div class="category-grid">
             <a href="category.html" class="category-card reveal">
@@ -918,14 +1005,14 @@
                 </div>
             </a>
             <a href="category.html" class="category-card reveal">
-                <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80" alt="身體系列">
+                <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80" alt="香氛身體">
                 <div class="category-content">
                     <div class="category-kicker">Body Touch</div>
                     <div class="category-title">香氛身體</div>
                 </div>
             </a>
             <a href="category.html" class="category-card reveal">
-                <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=80" alt="香氛系列">
+                <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=80" alt="居家香氛">
                 <div class="category-content">
                     <div class="category-kicker">Air Signature</div>
                     <div class="category-title">居家香氛</div>
@@ -945,29 +1032,29 @@
         <div class="section-header reveal">
             <div>
                 <div class="section-label">品牌內容</div>
-                <h2 class="section-title">唔止賣貨，仲有品牌內容質感</h2>
+                <h2 class="section-title">內容區都要有精品感，不可以只係普通文章卡</h2>
             </div>
-            <div class="section-desc">將內容區升級成似 editorial 專欄，令網站更似完整品牌官網，而唔係單純商品平台。</div>
+            <div class="section-desc">連 editorial 區我都升級做磨砂卡底 + 放大動效 + 柔霧反光，讓整體品牌氛圍更完整、更像真正精品美容官網。</div>
         </div>
         <div class="journal-grid">
-            <article class="journal-card reveal">
+            <article class="frost-card journal-card reveal">
                 <div class="journal-image">
                     <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=80" alt="韓系護膚專欄">
                 </div>
                 <div class="journal-body">
                     <div class="journal-tag">護膚專欄</div>
-                    <h3 class="journal-title">韓系保養唔止 10 steps，而係找到最適合你肌膚節奏</h3>
-                    <p class="journal-excerpt">將層層堆疊護膚程序重新整理，轉化成更貼近香港生活節奏嘅護膚流程，同時保留韓系保養最擅長嘅水光、修護同細膩感。</p>
+                    <h3 class="journal-title">韓系保養唔止步驟多，而係每一步都要有舒服質感</h3>
+                    <p class="journal-excerpt">重新整理韓系保養概念，用更簡潔但更有質地嘅方式呈現，令網站唔止係賣產品，更像一個真正有審美、有內容、有氛圍嘅品牌平台。</p>
                 </div>
             </article>
-            <article class="journal-card reveal">
+            <article class="frost-card journal-card reveal">
                 <div class="journal-image">
                     <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1200&q=80" alt="品牌風格專欄">
                 </div>
                 <div class="journal-body">
                     <div class="journal-tag">品牌故事</div>
-                    <h3 class="journal-title">由首爾研發感，到香港門店氣質，建立更完整嘅選物品牌氛圍</h3>
-                    <p class="journal-excerpt">重新定義 OUJI 官網視覺：唔再只係功能齊，而係將韓系品牌鍾意嘅光感、空氣感、材質感，真正放入網站介面之中。</p>
+                    <h3 class="journal-title">由首爾研發感，到香港門店氣質，全部轉化成網站磨砂光感語言</h3>
+                    <p class="journal-excerpt">這個版本重點唔係再加幾張圖，而係將「磨砂、玻璃、柔光、動態」變成一套完整品牌視覺語言，讓你一入站就感受到高級感。</p>
                 </div>
             </article>
         </div>
@@ -1010,9 +1097,7 @@
         const reveals = document.querySelectorAll('.reveal');
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
+                if (entry.isIntersecting) entry.target.classList.add('visible');
             });
         }, { threshold: 0.14 });
         reveals.forEach((el) => revealObserver.observe(el));
@@ -1025,6 +1110,20 @@
                 el.style.transform = `translateY(${y * speed}px)`;
             });
         }, { passive: true });
+
+        const heroPanel = document.querySelector('.hero-panel');
+        const heroVisual = document.querySelector('.hero-visual');
+        if (heroPanel && heroVisual && window.innerWidth > 900) {
+            heroVisual.addEventListener('mousemove', (e) => {
+                const rect = heroVisual.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                heroPanel.style.transform = `rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) translateY(-6px)`;
+            });
+            heroVisual.addEventListener('mouseleave', () => {
+                heroPanel.style.transform = '';
+            });
+        }
     </script>
 </body>
 </html>
