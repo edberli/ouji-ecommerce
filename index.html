@@ -3,29 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OUJI | Korean Beauty Curated</title>
+    <title>OUJI 王子美妝｜韓系美學選物</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --color-primary: #6da3b5;
-            --color-primary-dark: #4f8698;
-            --color-primary-soft: #a7c9d4;
-            --color-secondary: #8fa8b3;
-            --color-accent: #d9e9ee;
-            --color-glow: rgba(109, 163, 181, 0.35);
-            --color-bg: #f4f8fa;
-            --color-bg-warm: #edf4f6;
-            --color-text: #16252e;
-            --color-text-light: #5f727b;
-            --color-text-muted: #8fa0a8;
-            --color-white: #ffffff;
-            --color-border: rgba(109, 163, 181, 0.18);
-            --shadow-soft: 0 20px 60px rgba(22, 37, 46, 0.08);
+            --primary: #6da3b5;
+            --primary-deep: #4a8699;
+            --primary-soft: #a8cad5;
+            --primary-glow: rgba(109, 163, 181, 0.35);
+            --bg: #f4f8fa;
+            --bg-soft: #edf4f6;
+            --bg-card: rgba(255,255,255,0.72);
+            --text: #16303b;
+            --text-soft: #5d7480;
+            --text-muted: #8da0a9;
+            --white: #ffffff;
+            --border: rgba(109, 163, 181, 0.18);
+            --shadow-soft: 0 18px 50px rgba(12, 31, 40, 0.08);
             --shadow-glow: 0 24px 80px rgba(109, 163, 181, 0.22);
-            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --radius-lg: 32px;
+            --radius-md: 22px;
             --spacing-xs: 0.5rem;
             --spacing-sm: 1rem;
             --spacing-md: 1.5rem;
@@ -33,582 +32,562 @@
             --spacing-xl: 4rem;
             --spacing-2xl: 6rem;
             --spacing-3xl: 8rem;
-            --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition: all 0.38s cubic-bezier(0.4, 0, 0.2, 1);
         }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         body {
-            font-family: var(--font-sans);
+            font-family: 'Noto Sans TC', sans-serif;
+            color: var(--text);
             background:
-                radial-gradient(circle at top left, rgba(109, 163, 181, 0.18), transparent 28%),
-                radial-gradient(circle at 85% 12%, rgba(167, 201, 212, 0.32), transparent 24%),
-                linear-gradient(180deg, #f8fcfd 0%, #f2f7f8 48%, #eef4f6 100%);
-            color: var(--color-text);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
+                radial-gradient(circle at 15% 10%, rgba(109,163,181,0.18), transparent 24%),
+                radial-gradient(circle at 85% 12%, rgba(168,202,213,0.26), transparent 20%),
+                linear-gradient(180deg, #f9fcfd 0%, #f3f8fa 45%, #edf3f5 100%);
+            overflow-x: hidden;
         }
-        img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        a { color: inherit; text-decoration: none; }
+
         .site-header {
             position: fixed;
-            top: 0; left: 0; right: 0;
+            inset: 0 0 auto 0;
             z-index: 1000;
-            background: rgba(248, 252, 253, 0.72);
-            backdrop-filter: blur(22px) saturate(160%);
-            border-bottom: 1px solid rgba(109, 163, 181, 0.14);
+            backdrop-filter: blur(24px) saturate(160%);
+            background: rgba(248,252,253,0.72);
+            border-bottom: 1px solid rgba(109,163,181,0.14);
         }
         .header-inner {
             max-width: 1400px;
             margin: 0 auto;
+            height: 74px;
             padding: 0 var(--spacing-md);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 72px;
         }
         .logo {
-            font-family: var(--font-serif);
-            font-size: 1.85rem;
-            font-weight: 600;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
             letter-spacing: 0.18em;
-            color: var(--color-text);
-            text-decoration: none;
         }
-        .main-nav { display: flex; gap: var(--spacing-xl); }
+        .main-nav { display: flex; gap: 2rem; }
         .main-nav a {
-            font-size: 0.8125rem;
-            font-weight: 600;
+            position: relative;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-soft);
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: var(--color-text-light);
-            text-decoration: none;
             transition: var(--transition);
-            position: relative;
         }
         .main-nav a::after {
             content: '';
             position: absolute;
-            bottom: -6px; left: 0;
-            width: 0; height: 2px;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
             border-radius: 999px;
-            background: linear-gradient(90deg, var(--color-primary), var(--color-primary-soft));
-            box-shadow: 0 0 18px rgba(109, 163, 181, 0.45);
+            background: linear-gradient(90deg, var(--primary), var(--primary-soft));
+            box-shadow: 0 0 16px rgba(109,163,181,0.6);
             transition: var(--transition);
         }
-        .main-nav a:hover { color: var(--color-text); }
+        .main-nav a:hover { color: var(--text); }
         .main-nav a:hover::after { width: 100%; }
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: var(--spacing-md);
-        }
+        .header-actions { display: flex; gap: 1rem; align-items: center; }
         .header-actions a {
-            color: var(--color-text-light);
-            text-decoration: none;
-            font-size: 0.75rem;
-            font-weight: 500;
+            font-size: 0.78rem;
+            color: var(--text-soft);
             transition: var(--transition);
         }
-        .header-actions a:hover { color: var(--color-primary-dark); }
+        .header-actions a:hover { color: var(--primary-deep); }
 
         .hero {
+            position: relative;
             min-height: 100vh;
             display: flex;
             align-items: center;
-            position: relative;
             overflow: hidden;
-            padding-top: 72px;
+            padding-top: 74px;
         }
         .hero::before,
         .hero::after {
             content: '';
             position: absolute;
             border-radius: 999px;
-            filter: blur(10px);
             pointer-events: none;
+            filter: blur(10px);
         }
         .hero::before {
-            width: 420px;
-            height: 420px;
-            top: 10%;
+            width: 440px;
+            height: 440px;
             right: -120px;
-            background: radial-gradient(circle, rgba(109, 163, 181, 0.32) 0%, rgba(109, 163, 181, 0) 72%);
+            top: 40px;
+            background: radial-gradient(circle, rgba(109,163,181,0.28) 0%, transparent 70%);
+            animation: floatBlob 9s ease-in-out infinite;
         }
         .hero::after {
-            width: 360px;
-            height: 360px;
+            width: 380px;
+            height: 380px;
             left: -80px;
-            bottom: 5%;
-            background: radial-gradient(circle, rgba(167, 201, 212, 0.28) 0%, rgba(167, 201, 212, 0) 72%);
+            bottom: 30px;
+            background: radial-gradient(circle, rgba(168,202,213,0.28) 0%, transparent 72%);
+            animation: floatBlob 11s ease-in-out infinite reverse;
         }
-        .hero-bg {
-            position: absolute;
-            inset: 0;
-            background:
-                linear-gradient(120deg, rgba(255,255,255,0.82) 5%, rgba(255,255,255,0.18) 42%, rgba(109,163,181,0.10) 100%),
-                radial-gradient(circle at 20% 18%, rgba(109,163,181,0.14), transparent 24%),
-                linear-gradient(135deg, #f7fbfc 0%, #ecf5f7 48%, #dbeaf0 100%);
-            opacity: 1;
-        }
-        .hero-grid-lines {
+        .hero-grid {
             position: absolute;
             inset: 0;
             background-image:
-                linear-gradient(rgba(109, 163, 181, 0.06) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(109, 163, 181, 0.06) 1px, transparent 1px);
-            background-size: 46px 46px;
+                linear-gradient(rgba(109,163,181,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(109,163,181,0.05) 1px, transparent 1px);
+            background-size: 48px 48px;
             mask-image: linear-gradient(to bottom, rgba(0,0,0,0.35), transparent 78%);
-            pointer-events: none;
         }
-        .hero-content {
+        .hero-inner {
+            position: relative;
+            z-index: 2;
             max-width: 1400px;
             margin: 0 auto;
             padding: var(--spacing-3xl) var(--spacing-md);
             display: grid;
-            grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+            grid-template-columns: 0.95fr 1.05fr;
             gap: var(--spacing-2xl);
             align-items: center;
-            position: relative;
-            z-index: 1;
         }
-        .hero-text {
-            padding-right: var(--spacing-xl);
-            position: relative;
-            z-index: 2;
-        }
-        .hero-label {
+        .eyebrow {
             display: inline-flex;
             align-items: center;
             gap: 0.6rem;
-            padding: 0.55rem 1rem;
-            border: 1px solid rgba(109, 163, 181, 0.22);
+            padding: 0.6rem 1rem;
             border-radius: 999px;
-            background: rgba(255,255,255,0.58);
+            background: rgba(255,255,255,0.62);
+            border: 1px solid var(--border);
             backdrop-filter: blur(18px);
-            box-shadow: 0 8px 28px rgba(109, 163, 181, 0.12);
+            box-shadow: 0 12px 32px rgba(109,163,181,0.12);
             font-size: 0.75rem;
-            font-weight: 600;
             letter-spacing: 0.18em;
             text-transform: uppercase;
-            color: var(--color-primary-dark);
-            margin-bottom: var(--spacing-md);
+            font-weight: 700;
+            color: var(--primary-deep);
+            margin-bottom: 1.25rem;
         }
-        .hero-label::before {
+        .eyebrow::before {
             content: '';
             width: 8px;
             height: 8px;
-            border-radius: 999px;
-            background: var(--color-primary);
-            box-shadow: 0 0 12px rgba(109, 163, 181, 0.75);
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 12px rgba(109,163,181,0.75);
         }
         .hero-title {
-            font-family: var(--font-serif);
-            font-size: clamp(3.4rem, 6.2vw, 5.8rem);
-            font-weight: 500;
-            line-height: 0.98;
-            letter-spacing: -0.02em;
-            color: var(--color-text);
-            margin-bottom: var(--spacing-md);
-            text-wrap: balance;
+            font-size: clamp(3rem, 5.6vw, 5.6rem);
+            line-height: 1.02;
+            letter-spacing: -0.03em;
+            font-weight: 900;
+            margin-bottom: 1rem;
         }
-        .hero-title .accent {
-            color: var(--color-primary-dark);
-            text-shadow: 0 0 28px rgba(109, 163, 181, 0.18);
+        .hero-title .gradient {
+            background: linear-gradient(135deg, var(--primary-deep), var(--primary), #9ac2cf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 22px rgba(109,163,181,0.18);
         }
         .hero-subtitle {
-            font-size: 1.0625rem;
-            color: var(--color-text-light);
-            margin-bottom: var(--spacing-xl);
-            max-width: 500px;
+            font-size: 1.06rem;
+            line-height: 1.9;
+            color: var(--text-soft);
+            max-width: 560px;
+            margin-bottom: 2rem;
         }
         .hero-actions {
             display: flex;
-            gap: var(--spacing-sm);
+            gap: 1rem;
             flex-wrap: wrap;
-            margin-bottom: var(--spacing-xl);
+            margin-bottom: 2rem;
         }
-        .hero-cta,
-        .hero-ghost {
+        .btn-primary,
+        .btn-secondary {
+            padding: 1rem 1.6rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: var(--transition);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: var(--spacing-sm);
-            padding: 1rem 1.65rem;
-            font-size: 0.8125rem;
-            font-weight: 600;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            text-decoration: none;
-            border-radius: 999px;
-            transition: var(--transition);
+            gap: 0.5rem;
         }
-        .hero-cta {
-            background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
-            color: var(--color-white);
+        .btn-primary {
+            color: white;
+            background: linear-gradient(135deg, var(--primary-deep), var(--primary));
             box-shadow: var(--shadow-glow);
         }
-        .hero-cta:hover {
+        .btn-primary:hover {
             transform: translateY(-3px);
-            box-shadow: 0 30px 90px rgba(109, 163, 181, 0.28);
+            box-shadow: 0 28px 90px rgba(109,163,181,0.28);
         }
-        .hero-ghost {
-            color: var(--color-text);
-            border: 1px solid rgba(109, 163, 181, 0.22);
-            background: rgba(255,255,255,0.55);
-            backdrop-filter: blur(16px);
+        .btn-secondary {
+            background: rgba(255,255,255,0.56);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(14px);
         }
-        .hero-ghost:hover {
-            border-color: rgba(109, 163, 181, 0.38);
-            color: var(--color-primary-dark);
+        .btn-secondary:hover {
+            color: var(--primary-deep);
+            border-color: rgba(109,163,181,0.32);
         }
-        .hero-metrics {
+        .hero-stats {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: var(--spacing-md);
-            max-width: 620px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            max-width: 640px;
         }
-        .metric-card {
+        .stat-card {
             padding: 1rem 1.1rem;
             border-radius: 22px;
-            background: rgba(255,255,255,0.58);
-            border: 1px solid rgba(109, 163, 181, 0.16);
+            background: rgba(255,255,255,0.6);
+            border: 1px solid var(--border);
+            box-shadow: 0 16px 44px rgba(12,31,40,0.07);
             backdrop-filter: blur(18px);
-            box-shadow: 0 16px 40px rgba(109, 163, 181, 0.10);
+            transform: translateY(24px);
+            opacity: 0;
+            animation: riseIn 1s ease forwards;
         }
-        .metric-value {
-            font-size: 1.2rem;
+        .stat-card:nth-child(2) { animation-delay: 0.12s; }
+        .stat-card:nth-child(3) { animation-delay: 0.24s; }
+        .stat-value {
+            color: var(--primary-deep);
+            font-size: 1.25rem;
+            font-weight: 900;
+            margin-bottom: 0.25rem;
+        }
+        .stat-label {
+            color: var(--text-soft);
+            font-size: 0.74rem;
             font-weight: 700;
-            color: var(--color-primary-dark);
-            margin-bottom: 0.2rem;
-        }
-        .metric-label {
-            font-size: 0.75rem;
             text-transform: uppercase;
             letter-spacing: 0.12em;
-            color: var(--color-text-light);
         }
         .hero-visual {
             position: relative;
-            min-height: 680px;
+            min-height: 720px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
-        .hero-glow-ring {
+        .hero-ring {
             position: absolute;
-            width: 520px;
-            height: 520px;
+            width: 540px;
+            height: 540px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(109,163,181,0.26) 0%, rgba(109,163,181,0.05) 48%, transparent 70%);
-            filter: blur(8px);
-            animation: pulseGlow 6s ease-in-out infinite;
+            background: radial-gradient(circle, rgba(109,163,181,0.22) 0%, rgba(109,163,181,0.06) 50%, transparent 72%);
+            animation: pulseRing 7s ease-in-out infinite;
         }
-        .hero-card {
-            position: relative;
-            width: min(100%, 630px);
-            aspect-ratio: 4 / 4.8;
+        .hero-main-card {
+            width: min(100%, 650px);
+            aspect-ratio: 4 / 4.85;
             border-radius: 34px;
             overflow: hidden;
-            box-shadow: 0 30px 100px rgba(22, 37, 46, 0.18), 0 0 0 1px rgba(255,255,255,0.45) inset;
-            background: #dfecef;
+            position: relative;
+            box-shadow: 0 32px 110px rgba(12,31,40,0.18);
+            transform: translateY(0px);
+            animation: floatCard 7s ease-in-out infinite;
         }
-        .hero-card::before {
+        .hero-main-card::before {
             content: '';
             position: absolute;
             inset: 0;
-            background:
-                linear-gradient(180deg, rgba(255,255,255,0.06), rgba(22,37,46,0.32)),
-                linear-gradient(135deg, rgba(109,163,181,0.10), transparent 40%);
+            background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(22,48,59,0.38));
             z-index: 1;
         }
-        .hero-card::after {
+        .hero-main-card::after {
             content: '';
             position: absolute;
             inset: 18px;
             border: 1px solid rgba(255,255,255,0.35);
             border-radius: 24px;
             z-index: 2;
-            pointer-events: none;
         }
-        .hero-card img { position: absolute; inset: 0; }
-        .hero-floating {
+        .floating-card {
             position: absolute;
-            z-index: 3;
             border-radius: 24px;
             overflow: hidden;
-            box-shadow: 0 18px 60px rgba(22, 37, 46, 0.16);
-            border: 1px solid rgba(255,255,255,0.55);
-        }
-        .hero-floating img { width: 100%; height: 100%; }
-        .hero-floating.one {
-            width: 180px;
-            height: 220px;
-            left: -10px;
-            bottom: 60px;
-            transform: rotate(-7deg);
-        }
-        .hero-floating.two {
-            width: 170px;
-            height: 170px;
-            right: -12px;
-            top: 78px;
-            transform: rotate(9deg);
-        }
-        .hero-badge {
-            position: absolute;
-            right: 28px;
-            bottom: 26px;
+            box-shadow: 0 18px 60px rgba(12,31,40,0.14);
+            border: 1px solid rgba(255,255,255,0.48);
             z-index: 4;
+        }
+        .floating-card.left {
+            width: 190px;
+            height: 230px;
+            left: -10px;
+            bottom: 65px;
+            transform: rotate(-8deg);
+            animation: swingLeft 8s ease-in-out infinite;
+        }
+        .floating-card.right {
+            width: 180px;
+            height: 180px;
+            top: 90px;
+            right: -12px;
+            transform: rotate(10deg);
+            animation: swingRight 7s ease-in-out infinite;
+        }
+        .hero-info-badge {
+            position: absolute;
+            right: 24px;
+            bottom: 24px;
+            z-index: 5;
+            min-width: 240px;
             padding: 1rem 1.15rem;
-            min-width: 220px;
-            border-radius: 22px;
+            border-radius: 24px;
             background: rgba(255,255,255,0.72);
             backdrop-filter: blur(18px);
-            border: 1px solid rgba(109, 163, 181, 0.18);
+            border: 1px solid var(--border);
             box-shadow: var(--shadow-soft);
         }
-        .hero-badge-label {
+        .hero-info-badge .tag {
             font-size: 0.72rem;
+            font-weight: 800;
             letter-spacing: 0.14em;
             text-transform: uppercase;
-            color: var(--color-primary-dark);
-            font-weight: 700;
-            margin-bottom: 0.25rem;
+            color: var(--primary-deep);
+            margin-bottom: 0.35rem;
         }
-        .hero-badge-text {
-            font-size: 0.88rem;
-            color: var(--color-text-light);
+        .hero-info-badge p {
+            font-size: 0.9rem;
+            color: var(--text-soft);
+            line-height: 1.7;
         }
 
-        .philosophy,
-        .products,
-        .categories,
-        .journal {
+        section {
             position: relative;
             padding: var(--spacing-3xl) var(--spacing-md);
         }
-        .philosophy::before,
-        .products::before,
-        .journal::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0));
-        }
-        .philosophy {
-            background: rgba(255,255,255,0.62);
-            backdrop-filter: blur(10px);
-        }
-        .philosophy-inner {
-            max-width: 880px;
-            margin: 0 auto;
-            text-align: center;
-        }
-        .section-label {
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: var(--color-primary-dark);
-            margin-bottom: var(--spacing-md);
-        }
-        .section-title {
-            font-family: var(--font-serif);
-            font-size: clamp(2.3rem, 4vw, 3.2rem);
-            font-weight: 500;
-            margin-bottom: var(--spacing-lg);
-            line-height: 1.05;
-        }
-        .philosophy-text {
-            font-size: 1.125rem;
-            color: var(--color-text-light);
-            line-height: 1.9;
-        }
-
         .section-header {
             max-width: 1400px;
             margin: 0 auto var(--spacing-xl);
             display: flex;
             justify-content: space-between;
-            align-items: end;
-            gap: var(--spacing-md);
+            align-items: flex-end;
+            gap: 1rem;
         }
-        .section-header p:last-child {
-            max-width: 520px;
+        .section-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: var(--primary-deep);
+            margin-bottom: 0.9rem;
+        }
+        .section-title {
+            font-size: clamp(2.1rem, 4vw, 3.2rem);
+            line-height: 1.08;
+            font-weight: 900;
+        }
+        .section-desc {
+            max-width: 540px;
+            color: var(--text-soft);
+            line-height: 1.85;
             font-size: 0.95rem;
-            color: var(--color-text-light);
         }
 
-        .product-grid {
+        .glass-panel {
+            max-width: 980px;
+            margin: 0 auto;
+            border-radius: var(--radius-lg);
+            background: rgba(255,255,255,0.56);
+            border: 1px solid var(--border);
+            box-shadow: 0 24px 70px rgba(12,31,40,0.07);
+            backdrop-filter: blur(16px);
+            padding: 3rem;
+            text-align: center;
+        }
+        .glass-panel p {
+            font-size: 1.12rem;
+            line-height: 2;
+            color: var(--text-soft);
+        }
+
+        .products-grid,
+        .category-grid,
+        .journal-grid {
             max-width: 1400px;
             margin: 0 auto;
+        }
+        .products-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: var(--spacing-lg);
+            gap: 1.4rem;
         }
         .product-card {
-            background: rgba(255,255,255,0.74);
-            border: 1px solid rgba(109, 163, 181, 0.16);
+            position: relative;
             border-radius: 30px;
             overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 20px 45px rgba(12,31,40,0.06);
             transition: var(--transition);
-            box-shadow: 0 18px 40px rgba(22, 37, 46, 0.06);
-            backdrop-filter: blur(14px);
         }
         .product-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 26px 60px rgba(109, 163, 181, 0.18);
-            border-color: rgba(109, 163, 181, 0.3);
+            transform: translateY(-10px) scale(1.01);
+            box-shadow: 0 28px 64px rgba(109,163,181,0.18);
+            border-color: rgba(109,163,181,0.32);
         }
-        .product-image {
-            aspect-ratio: 3/4;
+        .product-media {
             position: relative;
+            aspect-ratio: 3/4;
             overflow: hidden;
-            background: linear-gradient(135deg, #c2dce4 0%, #9fc0cb 100%);
         }
-        .product-image::after {
+        .product-media::after {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, rgba(255,255,255,0.05) 5%, rgba(22,37,46,0.36) 100%);
+            background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(22,48,59,0.32));
         }
-        .product-pill {
+        .shine {
+            position: absolute;
+            inset: -120% 40% auto auto;
+            width: 50%;
+            height: 260%;
+            transform: rotate(22deg);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent);
+            animation: shine 6s linear infinite;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .product-badge {
             position: absolute;
             left: 16px;
             top: 16px;
-            z-index: 2;
-            padding: 0.45rem 0.7rem;
+            z-index: 3;
             border-radius: 999px;
+            padding: 0.48rem 0.8rem;
             background: rgba(255,255,255,0.72);
-            color: var(--color-primary-dark);
+            color: var(--primary-deep);
             font-size: 0.68rem;
-            font-weight: 700;
+            font-weight: 900;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            box-shadow: 0 10px 22px rgba(22, 37, 46, 0.08);
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(10px);
         }
-        .product-info { padding: 1.2rem 1.2rem 1.35rem; }
+        .product-info {
+            padding: 1.2rem 1.2rem 1.4rem;
+        }
         .product-brand {
-            font-size: 0.6875rem;
-            font-weight: 700;
-            letter-spacing: 0.14em;
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
-            color: var(--color-text-muted);
-            margin-bottom: var(--spacing-xs);
+            font-weight: 800;
+            margin-bottom: 0.5rem;
         }
         .product-name {
             font-size: 1rem;
-            font-weight: 600;
-            color: var(--color-text);
-            margin-bottom: var(--spacing-xs);
-            line-height: 1.45;
+            font-weight: 800;
+            line-height: 1.55;
+            margin-bottom: 0.55rem;
         }
-        .product-price-row {
+        .product-bottom {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: var(--spacing-sm);
+            gap: 1rem;
         }
         .product-price {
-            font-size: 0.95rem;
-            color: var(--color-text-light);
-            font-weight: 600;
+            font-weight: 900;
+            color: var(--primary-deep);
+            font-size: 1rem;
         }
-        .product-link {
-            font-size: 0.76rem;
-            text-transform: uppercase;
+        .mini-link {
+            font-size: 0.78rem;
+            font-weight: 900;
             letter-spacing: 0.1em;
-            text-decoration: none;
-            color: var(--color-primary-dark);
-            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-soft);
         }
+        .mini-link:hover { color: var(--primary-deep); }
 
-        .categories {
-            background: linear-gradient(180deg, rgba(255,255,255,0.58), rgba(255,255,255,0.82));
-        }
         .category-grid {
-            max-width: 1400px;
-            margin: 0 auto;
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: var(--spacing-md);
+            gap: 1rem;
         }
-        .category-item {
+        .category-card {
             position: relative;
-            aspect-ratio: 0.86;
+            aspect-ratio: 0.84;
             border-radius: 28px;
             overflow: hidden;
-            display: flex;
-            align-items: end;
-            padding: 1.25rem;
-            text-decoration: none;
-            color: var(--color-white);
-            box-shadow: 0 16px 36px rgba(22, 37, 46, 0.1);
-            isolation: isolate;
+            box-shadow: 0 18px 48px rgba(12,31,40,0.10);
             transition: var(--transition);
+            isolation: isolate;
         }
-        .category-item::before {
+        .category-card::before {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(18, 30, 36, 0.7));
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(15,31,38,0.72));
             z-index: 1;
         }
-        .category-item::after {
+        .category-card::after {
             content: '';
             position: absolute;
-            inset: auto -20% -35% auto;
-            width: 160px;
-            height: 160px;
+            width: 170px;
+            height: 170px;
+            right: -20px;
+            bottom: -34px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(109, 163, 181, 0.42), transparent 70%);
+            background: radial-gradient(circle, rgba(109,163,181,0.45), transparent 68%);
             z-index: 1;
             opacity: 0;
             transition: var(--transition);
         }
-        .category-item:hover {
-            transform: translateY(-6px) scale(1.01);
+        .category-card:hover {
+            transform: translateY(-8px) scale(1.02);
         }
-        .category-item:hover::after { opacity: 1; }
-        .category-item img {
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-        }
+        .category-card:hover::after { opacity: 1; }
         .category-content {
-            position: relative;
+            position: absolute;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
             z-index: 2;
+            color: white;
         }
         .category-kicker {
             font-size: 0.68rem;
+            font-weight: 700;
             letter-spacing: 0.14em;
             text-transform: uppercase;
-            opacity: 0.82;
-            margin-bottom: 0.4rem;
+            opacity: 0.86;
+            margin-bottom: 0.35rem;
         }
-        .category-name {
-            display: block;
-            font-size: 1rem;
-            font-weight: 700;
+        .category-title {
+            font-size: 1.02rem;
+            font-weight: 900;
             letter-spacing: 0.06em;
-            text-transform: uppercase;
         }
 
         .journal-grid {
-            max-width: 1400px;
-            margin: 0 auto;
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: var(--spacing-xl);
+            gap: 1.4rem;
         }
         .journal-card {
-            background: rgba(255,255,255,0.76);
             border-radius: 32px;
             overflow: hidden;
-            box-shadow: 0 18px 45px rgba(22, 37, 46, 0.08);
-            border: 1px solid rgba(109, 163, 181, 0.14);
-            backdrop-filter: blur(16px);
+            background: rgba(255,255,255,0.68);
+            border: 1px solid var(--border);
+            box-shadow: 0 18px 48px rgba(12,31,40,0.07);
+            backdrop-filter: blur(14px);
+            transition: var(--transition);
+        }
+        .journal-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 28px 68px rgba(109,163,181,0.16);
         }
         .journal-image {
             aspect-ratio: 16/10;
@@ -619,140 +598,153 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(22,37,46,0.32));
+            background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(15,31,38,0.32));
         }
-        .journal-content { padding: var(--spacing-lg); }
+        .journal-body { padding: 1.5rem; }
         .journal-tag {
-            font-size: 0.6875rem;
-            font-weight: 700;
+            color: var(--primary-deep);
+            font-size: 0.72rem;
+            font-weight: 900;
             letter-spacing: 0.12em;
             text-transform: uppercase;
-            color: var(--color-primary-dark);
-            margin-bottom: var(--spacing-sm);
+            margin-bottom: 0.8rem;
         }
         .journal-title {
-            font-family: var(--font-serif);
-            font-size: 1.65rem;
-            font-weight: 500;
-            margin-bottom: var(--spacing-sm);
-            line-height: 1.15;
+            font-size: 1.55rem;
+            font-weight: 900;
+            line-height: 1.25;
+            margin-bottom: 0.8rem;
         }
         .journal-excerpt {
-            font-size: 0.92rem;
-            color: var(--color-text-light);
-            line-height: 1.75;
+            color: var(--text-soft);
+            line-height: 1.85;
+            font-size: 0.94rem;
         }
 
-        .site-footer {
-            padding: var(--spacing-2xl) var(--spacing-md);
-            background: linear-gradient(180deg, #16252e 0%, #111d24 100%);
-            color: var(--color-white);
+        .footer {
             position: relative;
+            padding: var(--spacing-2xl) var(--spacing-md);
+            background: linear-gradient(180deg, #13252e 0%, #0d1a21 100%);
+            color: white;
             overflow: hidden;
         }
-        .site-footer::before {
+        .footer::before {
             content: '';
             position: absolute;
-            inset: auto auto -110px -40px;
-            width: 300px;
-            height: 300px;
+            width: 320px;
+            height: 320px;
+            left: -50px;
+            bottom: -130px;
             border-radius: 50%;
             background: radial-gradient(circle, rgba(109,163,181,0.28), transparent 72%);
         }
         .footer-inner {
+            position: relative;
+            z-index: 1;
             max-width: 1400px;
             margin: 0 auto;
             display: grid;
             grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: var(--spacing-xl);
-            position: relative;
-            z-index: 1;
-        }
-        .footer-brand .logo {
-            color: var(--color-white);
-            margin-bottom: var(--spacing-md);
-            display: inline-block;
-        }
-        .footer-address {
-            font-size: 0.875rem;
-            color: var(--color-accent);
-            line-height: 1.8;
-            margin-bottom: var(--spacing-sm);
-        }
-        .footer-hours {
-            font-size: 0.8125rem;
-            color: var(--color-secondary);
+            gap: 2rem;
         }
         .footer-title {
-            font-size: 0.6875rem;
-            font-weight: 700;
+            font-size: 0.72rem;
             letter-spacing: 0.12em;
             text-transform: uppercase;
-            color: var(--color-accent);
-            margin-bottom: var(--spacing-md);
+            font-weight: 900;
+            color: #b7d0d9;
+            margin-bottom: 1rem;
         }
         .footer-links { list-style: none; }
-        .footer-links li { margin-bottom: var(--spacing-xs); }
-        .footer-links a {
-            font-size: 0.875rem;
-            color: var(--color-white);
-            text-decoration: none;
-            transition: var(--transition);
-        }
-        .footer-links a:hover { color: var(--color-primary-soft); }
+        .footer-links li { margin-bottom: 0.65rem; }
+        .footer-links a { color: white; opacity: 0.92; }
+        .footer-links a:hover { color: var(--primary-soft); }
+        .footer p { color: #c6d9df; line-height: 1.9; }
         .newsletter-input {
             width: 100%;
-            padding: var(--spacing-sm);
-            background: rgba(255,255,255,0.08);
-            border: 1px solid rgba(255,255,255,0.16);
-            color: var(--color-white);
             border-radius: 14px;
-            font-size: 0.875rem;
-            margin-bottom: var(--spacing-sm);
+            border: 1px solid rgba(255,255,255,0.16);
+            background: rgba(255,255,255,0.08);
+            padding: 0.95rem 1rem;
+            color: white;
+            margin-bottom: 0.8rem;
         }
-        .newsletter-input::placeholder { color: rgba(255,255,255,0.52); }
         .newsletter-btn {
             width: 100%;
-            padding: var(--spacing-sm);
-            background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
-            color: var(--color-white);
             border: none;
             border-radius: 999px;
-            font-size: 0.8125rem;
-            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-deep), var(--primary));
+            color: white;
+            font-weight: 900;
             letter-spacing: 0.1em;
             text-transform: uppercase;
+            padding: 0.95rem 1rem;
             cursor: pointer;
-            transition: var(--transition);
         }
-        .newsletter-btn:hover { transform: translateY(-2px); }
 
-        @keyframes pulseGlow {
-            0%, 100% { transform: scale(1); opacity: 0.9; }
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        [data-parallax] {
+            will-change: transform;
+            transition: transform 0.1s linear;
+        }
+
+        @keyframes floatBlob {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-16px) scale(1.06); }
+        }
+        @keyframes pulseRing {
+            0%,100% { transform: scale(1); opacity: 0.88; }
             50% { transform: scale(1.06); opacity: 1; }
+        }
+        @keyframes floatCard {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes swingLeft {
+            0%,100% { transform: rotate(-8deg) translateY(0); }
+            50% { transform: rotate(-4deg) translateY(-10px); }
+        }
+        @keyframes swingRight {
+            0%,100% { transform: rotate(10deg) translateY(0); }
+            50% { transform: rotate(6deg) translateY(-8px); }
+        }
+        @keyframes shine {
+            0% { transform: translateX(0) rotate(22deg); opacity: 0; }
+            15% { opacity: 0.85; }
+            35% { opacity: 0.2; }
+            100% { transform: translateX(-720px) rotate(22deg); opacity: 0; }
+        }
+        @keyframes riseIn {
+            to { transform: translateY(0); opacity: 1; }
         }
 
         @media (max-width: 1200px) {
-            .hero-content { grid-template-columns: 1fr; }
-            .hero-text { padding-right: 0; }
+            .hero-inner { grid-template-columns: 1fr; }
             .hero-visual { min-height: 560px; }
-            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
             .category-grid { grid-template-columns: repeat(3, 1fr); }
             .footer-inner { grid-template-columns: 1fr 1fr; }
         }
         @media (max-width: 760px) {
             .main-nav { display: none; }
-            .hero-title { font-size: clamp(2.6rem, 12vw, 4rem); }
-            .hero-metrics { grid-template-columns: 1fr; }
-            .hero-visual { min-height: 460px; }
-            .hero-card { border-radius: 26px; }
-            .hero-floating.one,
-            .hero-floating.two { display: none; }
-            .product-grid,
-            .journal-grid,
+            .hero-title { font-size: clamp(2.6rem, 12vw, 4.2rem); }
+            .hero-stats,
+            .products-grid,
             .category-grid,
+            .journal-grid,
             .footer-inner { grid-template-columns: 1fr; }
             .section-header { flex-direction: column; align-items: flex-start; }
+            .hero-visual { min-height: 430px; }
+            .floating-card { display: none; }
+            .glass-panel { padding: 2rem 1.3rem; }
         }
     </style>
 </head>
@@ -761,253 +753,278 @@
         <div class="header-inner">
             <a href="index.html" class="logo">OUJI</a>
             <nav class="main-nav">
-                <a href="category.html">Skincare</a>
-                <a href="category.html">Makeup</a>
-                <a href="category.html">Body</a>
-                <a href="category.html">Fragrance</a>
-                <a href="category.html">Lifestyle</a>
+                <a href="category.html">護膚系列</a>
+                <a href="category.html">彩妝系列</a>
+                <a href="category.html">香氛身體</a>
+                <a href="category.html">生活選物</a>
+                <a href="category.html">人氣新品</a>
             </nav>
             <div class="header-actions">
-                <a href="#">Search</a>
-                <a href="#">Account</a>
-                <a href="#">Wishlist</a>
-                <a href="cart.html">Cart (0)</a>
+                <a href="#">搜尋</a>
+                <a href="#">會員</a>
+                <a href="#">收藏</a>
+                <a href="cart.html">購物車 (0)</a>
             </div>
         </div>
     </header>
 
     <section class="hero">
-        <div class="hero-bg"></div>
-        <div class="hero-grid-lines"></div>
-        <div class="hero-content">
-            <div class="hero-text">
-                <p class="hero-label">Seoul Curation / Hong Kong Atelier</p>
-                <h1 class="hero-title">Korean beauty, <span class="accent">reimagined</span> with glow.</h1>
-                <p class="hero-subtitle">A richer OUJI front page with real imagery, layered glassmorphism, and a stronger #6da3b5 visual language — bringing Seoul skincare into a more premium, editorial online experience.</p>
-                <div class="hero-actions">
-                    <a href="category.html" class="hero-cta">Explore Collection</a>
-                    <a href="product.html" class="hero-ghost">View Signature Product</a>
-                </div>
-                <div class="hero-metrics">
-                    <div class="metric-card">
-                        <div class="metric-value">40+</div>
-                        <div class="metric-label">K-Beauty Labels</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-value">48H</div>
-                        <div class="metric-label">HK Delivery</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-value">#6da3b5</div>
-                        <div class="metric-label">Signature Tone</div>
-                    </div>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <div class="hero-glow-ring"></div>
-                <div class="hero-card">
-                    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=80" alt="Premium Korean beauty hero visual">
-                </div>
-                <div class="hero-floating one">
-                    <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80" alt="Beauty editorial detail">
-                </div>
-                <div class="hero-floating two">
-                    <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80" alt="Skincare product styling">
-                </div>
-                <div class="hero-badge">
-                    <div class="hero-badge-label">OUJI Edit</div>
-                    <div class="hero-badge-text">Curated Korean skincare, makeup, fragrance and ritual-led essentials for a softer luxury mood.</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="philosophy">
-        <div class="philosophy-inner">
-            <p class="section-label">The OUJI Philosophy</p>
-            <h2 class="section-title">Beauty as ritual, texture as atmosphere.</h2>
-            <p class="philosophy-text">OUJI frames Korean beauty as a visual and sensorial experience. We pair modern formulas with a calmer retail mood — airy tones, luminous layers, thoughtful curation, and skincare that feels elevated from first glance to final step.</p>
-        </div>
-    </section>
-
-    <section class="products">
-        <div class="section-header">
+        <div class="hero-grid"></div>
+        <div class="hero-inner">
             <div>
-                <p class="section-label">Curated Selection</p>
-                <h2 class="section-title">Popular Products</h2>
-            </div>
-            <p>實際圖片已加返入首頁，產品區亦強化咗玻璃卡片、glow highlight 同更鮮明嘅品牌感。</p>
-        </div>
-        <div class="product-grid">
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="product-pill">Best Seller</span>
-                    <img src="https://images.unsplash.com/photo-1626784215021-2e39ccf971cd?auto=format&fit=crop&w=900&q=80" alt="Relief Sun sunscreen product">
+                <div class="eyebrow reveal visible">Seoul Beauty / OUJI Select</div>
+                <h1 class="hero-title reveal visible">韓系質感美妝，<span class="gradient">一眼就想收藏</span></h1>
+                <p class="hero-subtitle reveal visible">OUJI 重新整理韓國美妝網站應有嘅質感：中文介面、更強主色 #6da3b5、層次光效、玻璃卡感、柔光動畫，同時保留高級、乾淨、似品牌官網嘅視覺氛圍。</p>
+                <div class="hero-actions reveal visible">
+                    <a href="category.html" class="btn-primary">立即選購</a>
+                    <a href="product.html" class="btn-secondary">查看人氣單品</a>
                 </div>
-                <div class="product-info">
-                    <p class="product-brand">Beauty of Joseon</p>
-                    <h3 class="product-name">Relief Sun Rice + Probiotics SPF50+</h3>
-                    <div class="product-price-row">
-                        <p class="product-price">HK$168</p>
-                        <a href="product.html" class="product-link">Shop now</a>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-value">40+</div>
+                        <div class="stat-label">韓系品牌選物</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">48H</div>
+                        <div class="stat-label">香港快速送達</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">#6da3b5</div>
+                        <div class="stat-label">品牌主視覺色</div>
                     </div>
                 </div>
             </div>
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="product-pill">New Edit</span>
-                    <img src="https://images.unsplash.com/photo-1585652757173-57de5e9fab42?auto=format&fit=crop&w=900&q=80" alt="Lip tint product">
+
+            <div class="hero-visual" data-parallax data-speed="0.06">
+                <div class="hero-ring"></div>
+                <div class="hero-main-card">
+                    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=80" alt="OUJI 韓系美妝主視覺">
                 </div>
-                <div class="product-info">
-                    <p class="product-brand">rom&amp;nd</p>
-                    <h3 class="product-name">Juicy Lasting Tint</h3>
-                    <div class="product-price-row">
-                        <p class="product-price">HK$128</p>
-                        <a href="product.html" class="product-link">Shop now</a>
-                    </div>
+                <div class="floating-card left">
+                    <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80" alt="美容風格照片">
                 </div>
-            </div>
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="product-pill">Hydration</span>
-                    <img src="https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=900&q=80" alt="Moisturizing cream product">
+                <div class="floating-card right">
+                    <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80" alt="護膚產品排版">
                 </div>
-                <div class="product-info">
-                    <p class="product-brand">Round Lab</p>
-                    <h3 class="product-name">Birch Juice Moisturizing Cream</h3>
-                    <div class="product-price-row">
-                        <p class="product-price">HK$225</p>
-                        <a href="product.html" class="product-link">Shop now</a>
-                    </div>
-                </div>
-            </div>
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="product-pill">Cushion Glow</span>
-                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80" alt="Cushion makeup product">
-                </div>
-                <div class="product-info">
-                    <p class="product-brand">TIRTIR</p>
-                    <h3 class="product-name">Mask Fit Red Cushion</h3>
-                    <div class="product-price-row">
-                        <p class="product-price">HK$248</p>
-                        <a href="product.html" class="product-link">Shop now</a>
-                    </div>
+                <div class="hero-info-badge reveal visible">
+                    <div class="tag">OUJI 精選</div>
+                    <p>由韓系護膚、人氣底妝到香氛身體，全部以柔和、高級、有空氣感嘅品牌視覺重新呈現。</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="categories">
-        <div class="section-header">
+    <section>
+        <div class="glass-panel reveal">
+            <div class="section-label">品牌理念</div>
+            <h2 class="section-title" style="margin-bottom:1.2rem;">唔止係買產品，而係買一種更精緻嘅日常狀態。</h2>
+            <p>OUJI 將韓系美妝由傳統電商頁面，升級成更有品牌感嘅中文官網體驗。柔和藍綠主調、透明玻璃感、光澤流動動畫，同埋更細緻嘅內容呈現，令整體唔再似普通商品列表，而係似真正有審美嘅選物平台。</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-header reveal">
             <div>
-                <p class="section-label">Shop by Mood</p>
-                <h2 class="section-title">Categories with stronger atmosphere</h2>
+                <div class="section-label">人氣推薦</div>
+                <h2 class="section-title">今期必收韓系人氣單品</h2>
             </div>
-            <a href="category.html" class="hero-ghost">View all categories</a>
+            <div class="section-desc">產品卡全面升級：加入真實圖片、流光 shimmer、hover 提升、品牌標籤同更清晰購買動線，整體質感會明顯高一級。</div>
+        </div>
+        <div class="products-grid">
+            <article class="product-card reveal">
+                <div class="product-media">
+                    <span class="product-badge">人氣熱賣</span>
+                    <span class="shine"></span>
+                    <img src="https://images.unsplash.com/photo-1626784215021-2e39ccf971cd?auto=format&fit=crop&w=900&q=80" alt="防曬產品">
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">Beauty of Joseon</div>
+                    <h3 class="product-name">米乳益生菌舒緩防曬 SPF50+</h3>
+                    <div class="product-bottom">
+                        <div class="product-price">HK$168</div>
+                        <a class="mini-link" href="product.html">立即查看</a>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card reveal">
+                <div class="product-media">
+                    <span class="product-badge">新上架</span>
+                    <span class="shine"></span>
+                    <img src="https://images.unsplash.com/photo-1585652757173-57de5e9fab42?auto=format&fit=crop&w=900&q=80" alt="唇彩產品">
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">rom&amp;nd</div>
+                    <h3 class="product-name">Juicy Lasting Tint 果汁感光澤唇釉</h3>
+                    <div class="product-bottom">
+                        <div class="product-price">HK$128</div>
+                        <a class="mini-link" href="product.html">立即查看</a>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card reveal">
+                <div class="product-media">
+                    <span class="product-badge">補水保養</span>
+                    <span class="shine"></span>
+                    <img src="https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=900&q=80" alt="保濕面霜">
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">Round Lab</div>
+                    <h3 class="product-name">Birch Juice 樺樹保濕修護面霜</h3>
+                    <div class="product-bottom">
+                        <div class="product-price">HK$225</div>
+                        <a class="mini-link" href="product.html">立即查看</a>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card reveal">
+                <div class="product-media">
+                    <span class="product-badge">奶油底妝</span>
+                    <span class="shine"></span>
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80" alt="氣墊粉底">
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">TIRTIR</div>
+                    <h3 class="product-name">Mask Fit Red Cushion 光澤氣墊</h3>
+                    <div class="product-bottom">
+                        <div class="product-price">HK$248</div>
+                        <a class="mini-link" href="product.html">立即查看</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-header reveal">
+            <div>
+                <div class="section-label">分類選購</div>
+                <h2 class="section-title">以氛圍揀你今日想要嘅狀態</h2>
+            </div>
+            <div class="section-desc">唔再只係「護膚 / 彩妝 / 身體」咁平鋪直敘，而係將分類頁做得似真正品牌 campaign，帶出 mood、情緒同生活感。</div>
         </div>
         <div class="category-grid">
-            <a href="category.html" class="category-item">
-                <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80" alt="Skincare category">
+            <a href="category.html" class="category-card reveal">
+                <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80" alt="護膚系列">
                 <div class="category-content">
-                    <span class="category-kicker">Glow ritual</span>
-                    <span class="category-name">Skincare</span>
+                    <div class="category-kicker">Glow Ritual</div>
+                    <div class="category-title">護膚系列</div>
                 </div>
             </a>
-            <a href="category.html" class="category-item">
-                <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=80" alt="Makeup category">
+            <a href="category.html" class="category-card reveal">
+                <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=80" alt="彩妝系列">
                 <div class="category-content">
-                    <span class="category-kicker">Colour veil</span>
-                    <span class="category-name">Makeup</span>
+                    <div class="category-kicker">Soft Colour</div>
+                    <div class="category-title">彩妝系列</div>
                 </div>
             </a>
-            <a href="category.html" class="category-item">
-                <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80" alt="Body category">
+            <a href="category.html" class="category-card reveal">
+                <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80" alt="身體系列">
                 <div class="category-content">
-                    <span class="category-kicker">Soft touch</span>
-                    <span class="category-name">Body</span>
+                    <div class="category-kicker">Body Touch</div>
+                    <div class="category-title">香氛身體</div>
                 </div>
             </a>
-            <a href="category.html" class="category-item">
-                <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=80" alt="Fragrance category">
+            <a href="category.html" class="category-card reveal">
+                <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=80" alt="香氛系列">
                 <div class="category-content">
-                    <span class="category-kicker">Air signature</span>
-                    <span class="category-name">Fragrance</span>
+                    <div class="category-kicker">Air Signature</div>
+                    <div class="category-title">居家香氛</div>
                 </div>
             </a>
-            <a href="category.html" class="category-item">
-                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Lifestyle category">
+            <a href="category.html" class="category-card reveal">
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="生活選物">
                 <div class="category-content">
-                    <span class="category-kicker">Atelier living</span>
-                    <span class="category-name">Lifestyle</span>
+                    <div class="category-kicker">Atelier Mood</div>
+                    <div class="category-title">生活選物</div>
                 </div>
             </a>
         </div>
     </section>
 
-    <section class="journal">
-        <div class="section-header">
+    <section>
+        <div class="section-header reveal">
             <div>
-                <p class="section-label">Editorial</p>
-                <h2 class="section-title">Korean Beauty Journal</h2>
+                <div class="section-label">品牌內容</div>
+                <h2 class="section-title">唔止賣貨，仲有品牌內容質感</h2>
             </div>
-            <p>將內容區都升級成更似品牌 editorial，唔再只係平面 placeholder。</p>
+            <div class="section-desc">將內容區升級成似 editorial 專欄，令網站更似完整品牌官網，而唔係單純商品平台。</div>
         </div>
         <div class="journal-grid">
-            <article class="journal-card">
+            <article class="journal-card reveal">
                 <div class="journal-image">
-                    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=80" alt="Korean skincare journal visual">
+                    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=80" alt="韓系護膚專欄">
                 </div>
-                <div class="journal-content">
-                    <p class="journal-tag">Skincare Guide</p>
-                    <h3 class="journal-title">The softer, modern take on the Korean skincare ritual</h3>
-                    <p class="journal-excerpt">An editorial overview of layering, skin prep, hydration textures and how to adapt the famous Korean routine into a premium, realistic everyday ritual.</p>
+                <div class="journal-body">
+                    <div class="journal-tag">護膚專欄</div>
+                    <h3 class="journal-title">韓系保養唔止 10 steps，而係找到最適合你肌膚節奏</h3>
+                    <p class="journal-excerpt">將層層堆疊護膚程序重新整理，轉化成更貼近香港生活節奏嘅護膚流程，同時保留韓系保養最擅長嘅水光、修護同細膩感。</p>
                 </div>
             </article>
-            <article class="journal-card">
+            <article class="journal-card reveal">
                 <div class="journal-image">
-                    <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1200&q=80" alt="Beauty editorial portrait">
+                    <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1200&q=80" alt="品牌風格專欄">
                 </div>
-                <div class="journal-content">
-                    <p class="journal-tag">Brand Story</p>
-                    <h3 class="journal-title">From Seoul labs to a polished Hong Kong storefront mood</h3>
-                    <p class="journal-excerpt">Explore how ingredient-driven Korean beauty can be translated into a more atmospheric, boutique-style shopping experience with texture, light and calm visual luxury.</p>
+                <div class="journal-body">
+                    <div class="journal-tag">品牌故事</div>
+                    <h3 class="journal-title">由首爾研發感，到香港門店氣質，建立更完整嘅選物品牌氛圍</h3>
+                    <p class="journal-excerpt">重新定義 OUJI 官網視覺：唔再只係功能齊，而係將韓系品牌鍾意嘅光感、空氣感、材質感，真正放入網站介面之中。</p>
                 </div>
             </article>
         </div>
     </section>
 
-    <footer class="site-footer">
+    <footer class="footer">
         <div class="footer-inner">
-            <div class="footer-brand">
-                <a href="index.html" class="logo">OUJI</a>
-                <p class="footer-address">香港觀塘觀塘道472至480號<br>觀塘工業中心一期 地下B舖</p>
-                <p class="footer-hours">每日 12:00 – 20:00</p>
+            <div>
+                <div class="logo" style="margin-bottom:1rem; color:white;">OUJI</div>
+                <p>香港觀塘觀塘道472至480號<br>觀塘工業中心一期 地下B舖</p>
+                <p style="margin-top:0.6rem;">營業時間：每日 12:00 – 20:00</p>
             </div>
-            <div class="footer-section">
-                <h4 class="footer-title">Shop</h4>
+            <div>
+                <div class="footer-title">選購分類</div>
                 <ul class="footer-links">
-                    <li><a href="category.html">Skincare</a></li>
-                    <li><a href="category.html">Makeup</a></li>
-                    <li><a href="category.html">Body</a></li>
-                    <li><a href="category.html">Fragrance</a></li>
+                    <li><a href="category.html">護膚系列</a></li>
+                    <li><a href="category.html">彩妝系列</a></li>
+                    <li><a href="category.html">香氛身體</a></li>
+                    <li><a href="category.html">生活選物</a></li>
                 </ul>
             </div>
-            <div class="footer-section">
-                <h4 class="footer-title">Customer Care</h4>
+            <div>
+                <div class="footer-title">顧客服務</div>
                 <ul class="footer-links">
-                    <li><a href="#">Contact Us</a></li>
-                    <li><a href="#">Shipping</a></li>
-                    <li><a href="#">Returns</a></li>
-                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">聯絡我們</a></li>
+                    <li><a href="#">送貨安排</a></li>
+                    <li><a href="#">退換政策</a></li>
+                    <li><a href="#">常見問題</a></li>
                 </ul>
             </div>
-            <div class="footer-section">
-                <h4 class="footer-title">Newsletter</h4>
-                <input type="email" class="newsletter-input" placeholder="Your email">
-                <button class="newsletter-btn">Subscribe</button>
+            <div>
+                <div class="footer-title">訂閱最新消息</div>
+                <input class="newsletter-input" type="email" placeholder="輸入你的 Email">
+                <button class="newsletter-btn">立即訂閱</button>
             </div>
         </div>
     </footer>
+
+    <script>
+        const reveals = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.14 });
+        reveals.forEach((el) => revealObserver.observe(el));
+
+        const parallaxEls = document.querySelectorAll('[data-parallax]');
+        window.addEventListener('scroll', () => {
+            const y = window.scrollY;
+            parallaxEls.forEach((el) => {
+                const speed = parseFloat(el.dataset.speed || '0.05');
+                el.style.transform = `translateY(${y * speed}px)`;
+            });
+        }, { passive: true });
+    </script>
 </body>
 </html>
