@@ -652,6 +652,72 @@
             grid-template-columns: repeat(2, 1fr);
             gap: 1.4rem;
         }
+        .brand-marquee {
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.26);
+            background: rgba(255,255,255,0.22);
+            backdrop-filter: blur(18px) saturate(150%);
+            -webkit-backdrop-filter: blur(18px) saturate(150%);
+            box-shadow: var(--shadow-frost);
+            padding: 1rem 0;
+        }
+        .brand-marquee::before,
+        .brand-marquee::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 90px;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .brand-marquee::before {
+            left: 0;
+            background: linear-gradient(90deg, rgba(244,248,250,0.95), rgba(244,248,250,0));
+        }
+        .brand-marquee::after {
+            right: 0;
+            background: linear-gradient(270deg, rgba(244,248,250,0.95), rgba(244,248,250,0));
+        }
+        .brand-track {
+            display: flex;
+            width: max-content;
+            gap: 1rem;
+            animation: marquee 34s linear infinite;
+        }
+        .brand-marquee.reverse .brand-track { animation-direction: reverse; }
+        .brand-track span,
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 52px;
+            padding: 0.85rem 1.2rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.3);
+            backdrop-filter: blur(16px) saturate(150%);
+            -webkit-backdrop-filter: blur(16px) saturate(150%);
+            box-shadow: 0 12px 30px rgba(12,28,36,0.05), inset 0 1px 0 rgba(255,255,255,0.28);
+            color: var(--text);
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+        .brand-track span:hover,
+        .brand-pill:hover {
+            transform: translateY(-4px);
+            color: var(--primary-deep);
+            box-shadow: 0 18px 40px rgba(109,163,181,0.14), inset 0 1px 0 rgba(255,255,255,0.36);
+        }
+        .brand-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+        }
         .journal-card {
             overflow: hidden;
             border-radius: 34px;
@@ -806,6 +872,10 @@
         }
         @keyframes riseIn {
             to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
         }
 
         @media (max-width: 1200px) {
@@ -1025,6 +1095,46 @@
                     <div class="category-title">生活選物</div>
                 </div>
             </a>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-header reveal">
+            <div>
+                <div class="section-label">品牌陣容</div>
+                <h2 class="section-title">你網站真正需要展示嘅品牌牆</h2>
+            </div>
+            <div class="section-desc">CAS 先直接幫你落實品牌內容：將 Makeup 同 Skincare 品牌做成磨砂質感品牌牆，加上跑馬燈動態、hover 光感同分類排版，令網站內容先完整起來。</div>
+        </div>
+
+        <div class="frost-card intro-panel reveal" style="max-width:1400px; text-align:left;">
+            <div style="display:grid; grid-template-columns:1fr; gap:2rem;">
+                <div>
+                    <div class="section-label" style="margin-bottom:1rem;">Makeup Brands</div>
+                    <div class="brand-marquee">
+                        <div class="brand-track">
+                            <span>TIRTIR</span><span>rom&amp;nd</span><span>dasique</span><span>hince</span><span>fwee</span><span>AMUSE</span><span>lilybyred</span><span>GLINT</span><span>CLIO</span><span>peripera</span><span>WAKEMAKE</span><span>Flower Knows</span><span>Maybelline New York</span><span>Laka Global</span><span>2aN</span><span>BRAYE</span><span>UNLEASHIA</span><span>Heart Percent</span><span>Coralhaze</span>
+                            <span>TIRTIR</span><span>rom&amp;nd</span><span>dasique</span><span>hince</span><span>fwee</span><span>AMUSE</span><span>lilybyred</span><span>GLINT</span><span>CLIO</span><span>peripera</span><span>WAKEMAKE</span><span>Flower Knows</span><span>Maybelline New York</span><span>Laka Global</span><span>2aN</span><span>BRAYE</span><span>UNLEASHIA</span><span>Heart Percent</span><span>Coralhaze</span>
+                        </div>
+                    </div>
+                    <div class="brand-grid" style="margin-top:1.2rem;">
+                        <div class="brand-pill">TIRTIR</div><div class="brand-pill">rom&amp;nd</div><div class="brand-pill">dasique</div><div class="brand-pill">hince</div><div class="brand-pill">fwee</div><div class="brand-pill">AMUSE</div><div class="brand-pill">lilybyred</div><div class="brand-pill">GLINT</div><div class="brand-pill">CLIO</div><div class="brand-pill">peripera</div><div class="brand-pill">WAKEMAKE</div><div class="brand-pill">Flower Knows</div><div class="brand-pill">Maybelline New York</div><div class="brand-pill">Laka Global</div><div class="brand-pill">2aN</div><div class="brand-pill">BRAYE</div><div class="brand-pill">UNLEASHIA</div><div class="brand-pill">Heart Percent</div><div class="brand-pill">Coralhaze</div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="section-label" style="margin-bottom:1rem;">Skincare Brands</div>
+                    <div class="brand-marquee reverse">
+                        <div class="brand-track">
+                            <span>Torriden</span><span>ANUA</span><span>VT Cosmetics</span><span>Abib</span><span>Round Lab</span><span>Skin1004</span><span>AXIS-Y</span><span>Beauty of Joseon</span><span>Beplain</span><span>BOH</span><span>Bring Green</span><span>COSRX</span><span>Dr. Jart+</span><span>goodal</span><span>HEVEBLUE</span><span>LINDSAY</span><span>Manyo</span><span>Mary &amp; May</span><span>MIXSOON</span><span>NEEDLY</span><span>NINELESS</span><span>OOTD</span><span>PURITO SEOUL</span><span>Skinfood</span><span>SO Natural</span><span>SOLEP</span><span>SOME BY MI</span><span>SUNGBOON EDITOR</span><span>TOCOBO</span>
+                            <span>Torriden</span><span>ANUA</span><span>VT Cosmetics</span><span>Abib</span><span>Round Lab</span><span>Skin1004</span><span>AXIS-Y</span><span>Beauty of Joseon</span><span>Beplain</span><span>BOH</span><span>Bring Green</span><span>COSRX</span><span>Dr. Jart+</span><span>goodal</span><span>HEVEBLUE</span><span>LINDSAY</span><span>Manyo</span><span>Mary &amp; May</span><span>MIXSOON</span><span>NEEDLY</span><span>NINELESS</span><span>OOTD</span><span>PURITO SEOUL</span><span>Skinfood</span><span>SO Natural</span><span>SOLEP</span><span>SOME BY MI</span><span>SUNGBOON EDITOR</span><span>TOCOBO</span>
+                        </div>
+                    </div>
+                    <div class="brand-grid" style="margin-top:1.2rem;">
+                        <div class="brand-pill">Torriden</div><div class="brand-pill">ANUA</div><div class="brand-pill">VT Cosmetics</div><div class="brand-pill">Abib</div><div class="brand-pill">Round Lab</div><div class="brand-pill">Skin1004</div><div class="brand-pill">AXIS-Y</div><div class="brand-pill">Beauty of Joseon</div><div class="brand-pill">Beplain</div><div class="brand-pill">BOH</div><div class="brand-pill">Bring Green</div><div class="brand-pill">COSRX</div><div class="brand-pill">Dr. Jart+</div><div class="brand-pill">goodal</div><div class="brand-pill">HEVEBLUE</div><div class="brand-pill">LINDSAY</div><div class="brand-pill">Manyo</div><div class="brand-pill">Mary &amp; May</div><div class="brand-pill">MIXSOON</div><div class="brand-pill">NEEDLY</div><div class="brand-pill">NINELESS</div><div class="brand-pill">OOTD</div><div class="brand-pill">PURITO SEOUL</div><div class="brand-pill">Skinfood</div><div class="brand-pill">SO Natural</div><div class="brand-pill">SOLEP</div><div class="brand-pill">SOME BY MI</div><div class="brand-pill">SUNGBOON EDITOR</div><div class="brand-pill">TOCOBO</div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
