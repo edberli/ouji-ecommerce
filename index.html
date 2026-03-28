@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OUJI | Korean Beauty Curated</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #6da3b5;
+            --color-primary-dark: #4f8698;
+            --color-primary-soft: #a7c9d4;
+            --color-secondary: #8fa8b3;
+            --color-accent: #d9e9ee;
+            --color-glow: rgba(109, 163, 181, 0.35);
+            --color-bg: #f4f8fa;
+            --color-bg-warm: #edf4f6;
+            --color-text: #16252e;
+            --color-text-light: #5f727b;
+            --color-text-muted: #8fa0a8;
+            --color-white: #ffffff;
+            --color-border: rgba(109, 163, 181, 0.18);
+            --shadow-soft: 0 20px 60px rgba(22, 37, 46, 0.08);
+            --shadow-glow: 0 24px 80px rgba(109, 163, 181, 0.22);
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2.5rem;
+            --spacing-xl: 4rem;
+            --spacing-2xl: 6rem;
+            --spacing-3xl: 8rem;
+            --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-sans);
+            background:
+                radial-gradient(circle at top left, rgba(109, 163, 181, 0.18), transparent 28%),
+                radial-gradient(circle at 85% 12%, rgba(167, 201, 212, 0.32), transparent 24%),
+                linear-gradient(180deg, #f8fcfd 0%, #f2f7f8 48%, #eef4f6 100%);
+            color: var(--color-text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .site-header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(248, 252, 253, 0.72);
+            backdrop-filter: blur(22px) saturate(160%);
+            border-bottom: 1px solid rgba(109, 163, 181, 0.14);
+        }
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.85rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            color: var(--color-text);
+            text-decoration: none;
+        }
+        .main-nav { display: flex; gap: var(--spacing-xl); }
+        .main-nav a {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-text-light);
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+        }
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px; left: 0;
+            width: 0; height: 2px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-primary-soft));
+            box-shadow: 0 0 18px rgba(109, 163, 181, 0.45);
+            transition: var(--transition);
+        }
+        .main-nav a:hover { color: var(--color-text); }
+        .main-nav a:hover::after { width: 100%; }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+        .header-actions a {
+            color: var(--color-text-light);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .header-actions a:hover { color: var(--color-primary-dark); }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 72px;
+        }
+        .hero::before,
+        .hero::after {
+            content: '';
+            position: absolute;
+            border-radius: 999px;
+            filter: blur(10px);
+            pointer-events: none;
+        }
+        .hero::before {
+            width: 420px;
+            height: 420px;
+            top: 10%;
+            right: -120px;
+            background: radial-gradient(circle, rgba(109, 163, 181, 0.32) 0%, rgba(109, 163, 181, 0) 72%);
+        }
+        .hero::after {
+            width: 360px;
+            height: 360px;
+            left: -80px;
+            bottom: 5%;
+            background: radial-gradient(circle, rgba(167, 201, 212, 0.28) 0%, rgba(167, 201, 212, 0) 72%);
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(120deg, rgba(255,255,255,0.82) 5%, rgba(255,255,255,0.18) 42%, rgba(109,163,181,0.10) 100%),
+                radial-gradient(circle at 20% 18%, rgba(109,163,181,0.14), transparent 24%),
+                linear-gradient(135deg, #f7fbfc 0%, #ecf5f7 48%, #dbeaf0 100%);
+            opacity: 1;
+        }
+        .hero-grid-lines {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(109, 163, 181, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(109, 163, 181, 0.06) 1px, transparent 1px);
+            background-size: 46px 46px;
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,0.35), transparent 78%);
+            pointer-events: none;
+        }
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--spacing-3xl) var(--spacing-md);
+            display: grid;
+            grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+            gap: var(--spacing-2xl);
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-text {
+            padding-right: var(--spacing-xl);
+            position: relative;
+            z-index: 2;
+        }
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.55rem 1rem;
+            border: 1px solid rgba(109, 163, 181, 0.22);
+            border-radius: 999px;
+            background: rgba(255,255,255,0.58);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 8px 28px rgba(109, 163, 181, 0.12);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--color-primary-dark);
+            margin-bottom: var(--spacing-md);
+        }
+        .hero-label::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: var(--color-primary);
+            box-shadow: 0 0 12px rgba(109, 163, 181, 0.75);
+        }
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: clamp(3.4rem, 6.2vw, 5.8rem);
+            font-weight: 500;
+            line-height: 0.98;
+            letter-spacing: -0.02em;
+            color: var(--color-text);
+            margin-bottom: var(--spacing-md);
+            text-wrap: balance;
+        }
+        .hero-title .accent {
+            color: var(--color-primary-dark);
+            text-shadow: 0 0 28px rgba(109, 163, 181, 0.18);
+        }
+        .hero-subtitle {
+            font-size: 1.0625rem;
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-xl);
+            max-width: 500px;
+        }
+        .hero-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+            margin-bottom: var(--spacing-xl);
+        }
+        .hero-cta,
+        .hero-ghost {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            padding: 1rem 1.65rem;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 999px;
+            transition: var(--transition);
+        }
+        .hero-cta {
+            background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+            color: var(--color-white);
+            box-shadow: var(--shadow-glow);
+        }
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 30px 90px rgba(109, 163, 181, 0.28);
+        }
+        .hero-ghost {
+            color: var(--color-text);
+            border: 1px solid rgba(109, 163, 181, 0.22);
+            background: rgba(255,255,255,0.55);
+            backdrop-filter: blur(16px);
+        }
+        .hero-ghost:hover {
+            border-color: rgba(109, 163, 181, 0.38);
+            color: var(--color-primary-dark);
+        }
+        .hero-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--spacing-md);
+            max-width: 620px;
+        }
+        .metric-card {
+            padding: 1rem 1.1rem;
+            border-radius: 22px;
+            background: rgba(255,255,255,0.58);
+            border: 1px solid rgba(109, 163, 181, 0.16);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 16px 40px rgba(109, 163, 181, 0.10);
+        }
+        .metric-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--color-primary-dark);
+            margin-bottom: 0.2rem;
+        }
+        .metric-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--color-text-light);
+        }
+        .hero-visual {
+            position: relative;
+            min-height: 680px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-glow-ring {
+            position: absolute;
+            width: 520px;
+            height: 520px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(109,163,181,0.26) 0%, rgba(109,163,181,0.05) 48%, transparent 70%);
+            filter: blur(8px);
+            animation: pulseGlow 6s ease-in-out infinite;
+        }
+        .hero-card {
+            position: relative;
+            width: min(100%, 630px);
+            aspect-ratio: 4 / 4.8;
+            border-radius: 34px;
+            overflow: hidden;
+            box-shadow: 0 30px 100px rgba(22, 37, 46, 0.18), 0 0 0 1px rgba(255,255,255,0.45) inset;
+            background: #dfecef;
+        }
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.06), rgba(22,37,46,0.32)),
+                linear-gradient(135deg, rgba(109,163,181,0.10), transparent 40%);
+            z-index: 1;
+        }
+        .hero-card::after {
+            content: '';
+            position: absolute;
+            inset: 18px;
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 24px;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .hero-card img { position: absolute; inset: 0; }
+        .hero-floating {
+            position: absolute;
+            z-index: 3;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 18px 60px rgba(22, 37, 46, 0.16);
+            border: 1px solid rgba(255,255,255,0.55);
+        }
+        .hero-floating img { width: 100%; height: 100%; }
+        .hero-floating.one {
+            width: 180px;
+            height: 220px;
+            left: -10px;
+            bottom: 60px;
+            transform: rotate(-7deg);
+        }
+        .hero-floating.two {
+            width: 170px;
+            height: 170px;
+            right: -12px;
+            top: 78px;
+            transform: rotate(9deg);
+        }
+        .hero-badge {
+            position: absolute;
+            right: 28px;
+            bottom: 26px;
+            z-index: 4;
+            padding: 1rem 1.15rem;
+            min-width: 220px;
+            border-radius: 22px;
+            background: rgba(255,255,255,0.72);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(109, 163, 181, 0.18);
+            box-shadow: var(--shadow-soft);
+        }
+        .hero-badge-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--color-primary-dark);
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        .hero-badge-text {
+            font-size: 0.88rem;
+            color: var(--color-text-light);
+        }
+
+        .philosophy,
+        .products,
+        .categories,
+        .journal {
+            position: relative;
+            padding: var(--spacing-3xl) var(--spacing-md);
+        }
+        .philosophy::before,
+        .products::before,
+        .journal::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0));
+        }
+        .philosophy {
+            background: rgba(255,255,255,0.62);
+            backdrop-filter: blur(10px);
+        }
+        .philosophy-inner {
+            max-width: 880px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--color-primary-dark);
+            margin-bottom: var(--spacing-md);
+        }
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.3rem, 4vw, 3.2rem);
+            font-weight: 500;
+            margin-bottom: var(--spacing-lg);
+            line-height: 1.05;
+        }
+        .philosophy-text {
+            font-size: 1.125rem;
+            color: var(--color-text-light);
+            line-height: 1.9;
+        }
+
+        .section-header {
+            max-width: 1400px;
+            margin: 0 auto var(--spacing-xl);
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: var(--spacing-md);
+        }
+        .section-header p:last-child {
+            max-width: 520px;
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+        }
+
+        .product-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-lg);
+        }
+        .product-card {
+            background: rgba(255,255,255,0.74);
+            border: 1px solid rgba(109, 163, 181, 0.16);
+            border-radius: 30px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 18px 40px rgba(22, 37, 46, 0.06);
+            backdrop-filter: blur(14px);
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 26px 60px rgba(109, 163, 181, 0.18);
+            border-color: rgba(109, 163, 181, 0.3);
+        }
+        .product-image {
+            aspect-ratio: 3/4;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #c2dce4 0%, #9fc0cb 100%);
+        }
+        .product-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.05) 5%, rgba(22,37,46,0.36) 100%);
+        }
+        .product-pill {
+            position: absolute;
+            left: 16px;
+            top: 16px;
+            z-index: 2;
+            padding: 0.45rem 0.7rem;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.72);
+            color: var(--color-primary-dark);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            box-shadow: 0 10px 22px rgba(22, 37, 46, 0.08);
+            backdrop-filter: blur(8px);
+        }
+        .product-info { padding: 1.2rem 1.2rem 1.35rem; }
+        .product-brand {
+            font-size: 0.6875rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+            margin-bottom: var(--spacing-xs);
+        }
+        .product-name {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: var(--spacing-xs);
+            line-height: 1.45;
+        }
+        .product-price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        .product-price {
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+            font-weight: 600;
+        }
+        .product-link {
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            text-decoration: none;
+            color: var(--color-primary-dark);
+            font-weight: 700;
+        }
+
+        .categories {
+            background: linear-gradient(180deg, rgba(255,255,255,0.58), rgba(255,255,255,0.82));
+        }
+        .category-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: var(--spacing-md);
+        }
+        .category-item {
+            position: relative;
+            aspect-ratio: 0.86;
+            border-radius: 28px;
+            overflow: hidden;
+            display: flex;
+            align-items: end;
+            padding: 1.25rem;
+            text-decoration: none;
+            color: var(--color-white);
+            box-shadow: 0 16px 36px rgba(22, 37, 46, 0.1);
+            isolation: isolate;
+            transition: var(--transition);
+        }
+        .category-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(18, 30, 36, 0.7));
+            z-index: 1;
+        }
+        .category-item::after {
+            content: '';
+            position: absolute;
+            inset: auto -20% -35% auto;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(109, 163, 181, 0.42), transparent 70%);
+            z-index: 1;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .category-item:hover {
+            transform: translateY(-6px) scale(1.01);
+        }
+        .category-item:hover::after { opacity: 1; }
+        .category-item img {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        .category-content {
+            position: relative;
+            z-index: 2;
+        }
+        .category-kicker {
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            opacity: 0.82;
+            margin-bottom: 0.4rem;
+        }
+        .category-name {
+            display: block;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .journal-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-xl);
+        }
+        .journal-card {
+            background: rgba(255,255,255,0.76);
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 18px 45px rgba(22, 37, 46, 0.08);
+            border: 1px solid rgba(109, 163, 181, 0.14);
+            backdrop-filter: blur(16px);
+        }
+        .journal-image {
+            aspect-ratio: 16/10;
+            position: relative;
+            overflow: hidden;
+        }
+        .journal-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(22,37,46,0.32));
+        }
+        .journal-content { padding: var(--spacing-lg); }
+        .journal-tag {
+            font-size: 0.6875rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--color-primary-dark);
+            margin-bottom: var(--spacing-sm);
+        }
+        .journal-title {
+            font-family: var(--font-serif);
+            font-size: 1.65rem;
+            font-weight: 500;
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.15;
+        }
+        .journal-excerpt {
+            font-size: 0.92rem;
+            color: var(--color-text-light);
+            line-height: 1.75;
+        }
+
+        .site-footer {
+            padding: var(--spacing-2xl) var(--spacing-md);
+            background: linear-gradient(180deg, #16252e 0%, #111d24 100%);
+            color: var(--color-white);
+            position: relative;
+            overflow: hidden;
+        }
+        .site-footer::before {
+            content: '';
+            position: absolute;
+            inset: auto auto -110px -40px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(109,163,181,0.28), transparent 72%);
+        }
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: var(--spacing-xl);
+            position: relative;
+            z-index: 1;
+        }
+        .footer-brand .logo {
+            color: var(--color-white);
+            margin-bottom: var(--spacing-md);
+            display: inline-block;
+        }
+        .footer-address {
+            font-size: 0.875rem;
+            color: var(--color-accent);
+            line-height: 1.8;
+            margin-bottom: var(--spacing-sm);
+        }
+        .footer-hours {
+            font-size: 0.8125rem;
+            color: var(--color-secondary);
+        }
+        .footer-title {
+            font-size: 0.6875rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: var(--spacing-md);
+        }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: var(--spacing-xs); }
+        .footer-links a {
+            font-size: 0.875rem;
+            color: var(--color-white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .footer-links a:hover { color: var(--color-primary-soft); }
+        .newsletter-input {
+            width: 100%;
+            padding: var(--spacing-sm);
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.16);
+            color: var(--color-white);
+            border-radius: 14px;
+            font-size: 0.875rem;
+            margin-bottom: var(--spacing-sm);
+        }
+        .newsletter-input::placeholder { color: rgba(255,255,255,0.52); }
+        .newsletter-btn {
+            width: 100%;
+            padding: var(--spacing-sm);
+            background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+            color: var(--color-white);
+            border: none;
+            border-radius: 999px;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .newsletter-btn:hover { transform: translateY(-2px); }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.06); opacity: 1; }
+        }
+
+        @media (max-width: 1200px) {
+            .hero-content { grid-template-columns: 1fr; }
+            .hero-text { padding-right: 0; }
+            .hero-visual { min-height: 560px; }
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .category-grid { grid-template-columns: repeat(3, 1fr); }
+            .footer-inner { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 760px) {
+            .main-nav { display: none; }
+            .hero-title { font-size: clamp(2.6rem, 12vw, 4rem); }
+            .hero-metrics { grid-template-columns: 1fr; }
+            .hero-visual { min-height: 460px; }
+            .hero-card { border-radius: 26px; }
+            .hero-floating.one,
+            .hero-floating.two { display: none; }
+            .product-grid,
+            .journal-grid,
+            .category-grid,
+            .footer-inner { grid-template-columns: 1fr; }
+            .section-header { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">OUJI</a>
+            <nav class="main-nav">
+                <a href="category.html">Skincare</a>
+                <a href="category.html">Makeup</a>
+                <a href="category.html">Body</a>
+                <a href="category.html">Fragrance</a>
+                <a href="category.html">Lifestyle</a>
+            </nav>
+            <div class="header-actions">
+                <a href="#">Search</a>
+                <a href="#">Account</a>
+                <a href="#">Wishlist</a>
+                <a href="cart.html">Cart (0)</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid-lines"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <p class="hero-label">Seoul Curation / Hong Kong Atelier</p>
+                <h1 class="hero-title">Korean beauty, <span class="accent">reimagined</span> with glow.</h1>
+                <p class="hero-subtitle">A richer OUJI front page with real imagery, layered glassmorphism, and a stronger #6da3b5 visual language — bringing Seoul skincare into a more premium, editorial online experience.</p>
+                <div class="hero-actions">
+                    <a href="category.html" class="hero-cta">Explore Collection</a>
+                    <a href="product.html" class="hero-ghost">View Signature Product</a>
+                </div>
+                <div class="hero-metrics">
+                    <div class="metric-card">
+                        <div class="metric-value">40+</div>
+                        <div class="metric-label">K-Beauty Labels</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">48H</div>
+                        <div class="metric-label">HK Delivery</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">#6da3b5</div>
+                        <div class="metric-label">Signature Tone</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-glow-ring"></div>
+                <div class="hero-card">
+                    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=80" alt="Premium Korean beauty hero visual">
+                </div>
+                <div class="hero-floating one">
+                    <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80" alt="Beauty editorial detail">
+                </div>
+                <div class="hero-floating two">
+                    <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80" alt="Skincare product styling">
+                </div>
+                <div class="hero-badge">
+                    <div class="hero-badge-label">OUJI Edit</div>
+                    <div class="hero-badge-text">Curated Korean skincare, makeup, fragrance and ritual-led essentials for a softer luxury mood.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="philosophy">
+        <div class="philosophy-inner">
+            <p class="section-label">The OUJI Philosophy</p>
+            <h2 class="section-title">Beauty as ritual, texture as atmosphere.</h2>
+            <p class="philosophy-text">OUJI frames Korean beauty as a visual and sensorial experience. We pair modern formulas with a calmer retail mood — airy tones, luminous layers, thoughtful curation, and skincare that feels elevated from first glance to final step.</p>
+        </div>
+    </section>
+
+    <section class="products">
+        <div class="section-header">
+            <div>
+                <p class="section-label">Curated Selection</p>
+                <h2 class="section-title">Popular Products</h2>
+            </div>
+            <p>實際圖片已加返入首頁，產品區亦強化咗玻璃卡片、glow highlight 同更鮮明嘅品牌感。</p>
+        </div>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-pill">Best Seller</span>
+                    <img src="https://images.unsplash.com/photo-1626784215021-2e39ccf971cd?auto=format&fit=crop&w=900&q=80" alt="Relief Sun sunscreen product">
+                </div>
+                <div class="product-info">
+                    <p class="product-brand">Beauty of Joseon</p>
+                    <h3 class="product-name">Relief Sun Rice + Probiotics SPF50+</h3>
+                    <div class="product-price-row">
+                        <p class="product-price">HK$168</p>
+                        <a href="product.html" class="product-link">Shop now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-pill">New Edit</span>
+                    <img src="https://images.unsplash.com/photo-1585652757173-57de5e9fab42?auto=format&fit=crop&w=900&q=80" alt="Lip tint product">
+                </div>
+                <div class="product-info">
+                    <p class="product-brand">rom&amp;nd</p>
+                    <h3 class="product-name">Juicy Lasting Tint</h3>
+                    <div class="product-price-row">
+                        <p class="product-price">HK$128</p>
+                        <a href="product.html" class="product-link">Shop now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-pill">Hydration</span>
+                    <img src="https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=900&q=80" alt="Moisturizing cream product">
+                </div>
+                <div class="product-info">
+                    <p class="product-brand">Round Lab</p>
+                    <h3 class="product-name">Birch Juice Moisturizing Cream</h3>
+                    <div class="product-price-row">
+                        <p class="product-price">HK$225</p>
+                        <a href="product.html" class="product-link">Shop now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-pill">Cushion Glow</span>
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80" alt="Cushion makeup product">
+                </div>
+                <div class="product-info">
+                    <p class="product-brand">TIRTIR</p>
+                    <h3 class="product-name">Mask Fit Red Cushion</h3>
+                    <div class="product-price-row">
+                        <p class="product-price">HK$248</p>
+                        <a href="product.html" class="product-link">Shop now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories">
+        <div class="section-header">
+            <div>
+                <p class="section-label">Shop by Mood</p>
+                <h2 class="section-title">Categories with stronger atmosphere</h2>
+            </div>
+            <a href="category.html" class="hero-ghost">View all categories</a>
+        </div>
+        <div class="category-grid">
+            <a href="category.html" class="category-item">
+                <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80" alt="Skincare category">
+                <div class="category-content">
+                    <span class="category-kicker">Glow ritual</span>
+                    <span class="category-name">Skincare</span>
+                </div>
+            </a>
+            <a href="category.html" class="category-item">
+                <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=80" alt="Makeup category">
+                <div class="category-content">
+                    <span class="category-kicker">Colour veil</span>
+                    <span class="category-name">Makeup</span>
+                </div>
+            </a>
+            <a href="category.html" class="category-item">
+                <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80" alt="Body category">
+                <div class="category-content">
+                    <span class="category-kicker">Soft touch</span>
+                    <span class="category-name">Body</span>
+                </div>
+            </a>
+            <a href="category.html" class="category-item">
+                <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=80" alt="Fragrance category">
+                <div class="category-content">
+                    <span class="category-kicker">Air signature</span>
+                    <span class="category-name">Fragrance</span>
+                </div>
+            </a>
+            <a href="category.html" class="category-item">
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Lifestyle category">
+                <div class="category-content">
+                    <span class="category-kicker">Atelier living</span>
+                    <span class="category-name">Lifestyle</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section class="journal">
+        <div class="section-header">
+            <div>
+                <p class="section-label">Editorial</p>
+                <h2 class="section-title">Korean Beauty Journal</h2>
+            </div>
+            <p>將內容區都升級成更似品牌 editorial，唔再只係平面 placeholder。</p>
+        </div>
+        <div class="journal-grid">
+            <article class="journal-card">
+                <div class="journal-image">
+                    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=80" alt="Korean skincare journal visual">
+                </div>
+                <div class="journal-content">
+                    <p class="journal-tag">Skincare Guide</p>
+                    <h3 class="journal-title">The softer, modern take on the Korean skincare ritual</h3>
+                    <p class="journal-excerpt">An editorial overview of layering, skin prep, hydration textures and how to adapt the famous Korean routine into a premium, realistic everyday ritual.</p>
+                </div>
+            </article>
+            <article class="journal-card">
+                <div class="journal-image">
+                    <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1200&q=80" alt="Beauty editorial portrait">
+                </div>
+                <div class="journal-content">
+                    <p class="journal-tag">Brand Story</p>
+                    <h3 class="journal-title">From Seoul labs to a polished Hong Kong storefront mood</h3>
+                    <p class="journal-excerpt">Explore how ingredient-driven Korean beauty can be translated into a more atmospheric, boutique-style shopping experience with texture, light and calm visual luxury.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">OUJI</a>
+                <p class="footer-address">香港觀塘觀塘道472至480號<br>觀塘工業中心一期 地下B舖</p>
+                <p class="footer-hours">每日 12:00 – 20:00</p>
+            </div>
+            <div class="footer-section">
+                <h4 class="footer-title">Shop</h4>
+                <ul class="footer-links">
+                    <li><a href="category.html">Skincare</a></li>
+                    <li><a href="category.html">Makeup</a></li>
+                    <li><a href="category.html">Body</a></li>
+                    <li><a href="category.html">Fragrance</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="footer-title">Customer Care</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="footer-title">Newsletter</h4>
+                <input type="email" class="newsletter-input" placeholder="Your email">
+                <button class="newsletter-btn">Subscribe</button>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

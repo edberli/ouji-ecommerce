@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | OUJI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #6da3b5;
+            --color-primary-dark: #5a8fa1;
+            --color-secondary: #8fa8b3;
+            --color-accent: #b8c9d0;
+            --color-bg: #f7f9fa;
+            --color-bg-warm: #f0f4f5;
+            --color-text: #1a2a33;
+            --color-text-light: #5a6a73;
+            --color-text-muted: #8a9a9f;
+            --color-white: #ffffff;
+            --color-border: #e2e8ea;
+            --font-sans: 'Inter', sans-serif;
+            --font-serif: 'Cormorant Garamond', serif;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2.5rem;
+            --spacing-xl: 4rem;
+            --spacing-2xl: 6rem;
+            --transition: all 0.3s ease;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-sans);
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+        .site-header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(247, 249, 250, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+        }
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.75rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            color: var(--color-text);
+            text-decoration: none;
+        }
+        .main-nav { display: flex; gap: var(--spacing-xl); }
+        .main-nav a {
+            font-size: 0.8125rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-text-light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .main-nav a:hover { color: var(--color-text); }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+        .header-actions a {
+            color: var(--color-text-light);
+            text-decoration: none;
+            font-size: 0.75rem;
+            transition: var(--transition);
+        }
+        .header-actions a:hover { color: var(--color-text); }
+        .cart-layout {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: calc(70px + var(--spacing-xl)) var(--spacing-md) var(--spacing-xl);
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: var(--spacing-xl);
+        }
+        .cart-title {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: var(--spacing-lg);
+        }
+        .cart-items {
+            background: var(--color-white);
+            border-radius: 4px;
+            padding: var(--spacing-lg);
+        }
+        .cart-item {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md) 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+        .cart-item:last-child { border-bottom: none; }
+        .item-image {
+            width: 100px;
+            height: 133px;
+            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-secondary) 100%);
+            border-radius: 4px;
+        }
+        .item-details { display: flex; flex-direction: column; gap: var(--spacing-xs); }
+        .item-brand {
+            font-size: 0.6875rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+        }
+        .item-name {
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+        .item-variant {
+            font-size: 0.8125rem;
+            color: var(--color-text-light);
+        }
+        .item-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-xs);
+        }
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--color-border);
+            background: var(--color-white);
+            cursor: pointer;
+        }
+        .qty-input {
+            width: 50px;
+            height: 32px;
+            border: 1px solid var(--color-border);
+            text-align: center;
+            font-size: 0.875rem;
+        }
+        .remove-btn {
+            font-size: 0.75rem;
+            color: var(--color-text-light);
+            text-decoration: underline;
+            cursor: pointer;
+            margin-left: var(--spacing-sm);
+        }
+        .remove-btn:hover { color: var(--color-text); }
+        .item-price {
+            font-size: 0.9375rem;
+            font-weight: 500;
+            text-align: right;
+        }
+        .cart-summary {
+            position: sticky;
+            top: 90px;
+            height: fit-content;
+        }
+        .summary-card {
+            background: var(--color-white);
+            border-radius: 4px;
+            padding: var(--spacing-lg);
+        }
+        .summary-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: var(--spacing-md);
+        }
+        .promo-section {
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 1px solid var(--color-border);
+        }
+        .promo-input {
+            width: 100%;
+            padding: var(--spacing-sm);
+            border: 1px solid var(--color-border);
+            font-size: 0.875rem;
+            margin-bottom: var(--spacing-xs);
+        }
+        .promo-btn {
+            width: 100%;
+            padding: var(--spacing-sm);
+            background: transparent;
+            border: 1px solid var(--color-border);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .promo-btn:hover {
+            background: var(--color-text);
+            color: var(--color-white);
+            border-color: var(--color-text);
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-sm);
+            font-size: 0.875rem;
+        }
+        .summary-row.total {
+            margin-top: var(--spacing-md);
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--color-border);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .checkout-btn {
+            width: 100%;
+            padding: var(--spacing-md);
+            background: var(--color-text);
+            color: var(--color-white);
+            border: none;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            letter-spacing: 0.1em            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: var(--spacing-md);
+        }
+        .checkout-btn:hover { background: var(--color-primary); }
+        .continue-shopping {
+            display: block;
+            text-align: center;
+            margin-top: var(--spacing-md);
+            font-size: 0.8125rem;
+            color: var(--color-text-light);
+            text-decoration: none;
+        }
+        .continue-shopping:hover { color: var(--color-text); }
+        .site-footer {
+            padding: var(--spacing-2xl) var(--spacing-md);
+            background: var(--color-text);
+            color: var(--color-white);
+        }
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: var(--spacing-xl);
+        }
+        .footer-brand .logo {
+            color: var(--color-white);
+            margin-bottom: var(--spacing-md);
+            display: block;
+        }
+        .footer-address {
+            font-size: 0.875rem;
+            color: var(--color-accent);
+            line-height: 1.8;
+        }
+        .footer-title {
+            font-size: 0.6875rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: var(--spacing-md);
+        }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: var(--spacing-xs); }
+        .footer-links a {
+            font-size: 0.875rem;
+            color: var(--color-white);
+            text-decoration: none;
+        }
+        .footer-links a:hover { color: var(--color-primary); }
+        @media (max-width: 1024px) {
+            .cart-layout { grid-template-columns: 1fr; }
+            .cart-summary { position: relative; top: 0; }
+            .footer-inner { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 640px) {
+            .main-nav { display: none; }
+            .cart-item { grid-template-columns: 80px 1fr; }
+            .item-price { grid-column: 2; text-align: left; margin-top: var(--spacing-xs); }
+            .footer-inner { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">OUJI</a>
+            <nav class="main-nav">
+                <a href="category.html">Skincare</a>
+                <a href="category.html">Makeup</a>
+                <a href="category.html">Body</a>
+                <a href="category.html">Fragrance</a>
+                <a href="category.html">Lifestyle</a>
+            </nav>
+            <div class="header-actions">
+                <a href="#">Search</a>
+                <a href="#">Account</a>
+                <a href="#">Wishlist</a>
+                <a href="cart.html">Cart (2)</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="cart-layout">
+        <div class="cart-main">
+            <h1 class="cart-title">Shopping Cart</h1>
+            <div class="cart-items">
+                <div class="cart-item">
+                    <div class="item-image"></div>
+                    <div class="item-details">
+                        <p class="item-brand">Round Lab</p>
+                        <p class="item-name">Birch Juice Moisturizing Cream</p>
+                        <p class="item-variant">80ml</p>
+                        <div class="item-actions">
+                            <button class="qty-btn">-</button>
+                            <input type="number" class="qty-input" value="1" min="1">
+                            <button class="qty-btn">+</button>
+                            <span class="remove-btn">Remove</span>
+                        </div>
+                    </div>
+                    <p class="item-price">HK$225</p>
+                </div>
+                <div class="cart-item">
+                    <div class="item-image"></div>
+                    <div class="item-details">
+                        <p class="item-brand">Beauty of Joseon</p>
+                        <p class="item-name">Relief Sun Rice + Probiotics SPF50+</p>
+                        <p class="item-variant">50ml</p>
+                        <div class="item-actions">
+                            <button class="qty-btn">-</button>
+                            <input type="number" class="qty-input" value="1" min="1">
+                            <button class="qty-btn">+</button>
+                            <span class="remove-btn">Remove</span>
+                        </div>
+                    </div>
+                    <p class="item-price">HK$168</p>
+                </div>
+            </div>
+        </div>
+
+        <aside class="cart-summary">
+            <div class="summary-card">
+                <h3 class="summary-title">Order Summary</h3>
+                <div class="promo-section">
+                    <input type="text" class="promo-input" placeholder="Promo code">
+                    <button class="promo-btn">Apply</button>
+                </div>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>HK$393</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span>HK$35</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span>HK$428</span>
+                </div>
+                <button class="checkout-btn">Proceed to Checkout</button>
+                <a href="category.html" class="continue-shopping">Continue Shopping</a>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">OUJI</a>
+                <p class="footer-address">香港觀塘觀塘道472至480號<br>觀塘工業中心一期 地下B舖<br>每日 12:00 – 20:00</p>
+            </div>
+            <div>
+                <h4 class="footer-title">Shop</h4>
+                <ul class="footer-links">
+                    <li><a href="category.html">Skincare</a></li>
+                    <li><a href="category.html">Makeup</a></li>
+                    <li><a href="category.html">Body</a></li>
+                    <li><a href="category.html">Fragrance</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Customer Care</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Follow Us</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Facebook</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
